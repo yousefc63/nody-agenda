@@ -194,6 +194,8 @@ const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
 const rel=s=>!s?'':s===TODAY?'النهارده':s===addDays(TODAY,1)?'بكره':s===addDays(TODAY,-1)?'امبارح':pd(s).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
 const money=n=>(Math.round(n*100)/100).toLocaleString('en')+' ج.م';
 const APP='nody-agenda';
+const SYNCUI=false;
+const LINKMODE=location.hash==='#link';
 const VIEWS=['ideas','tasks','exp','inc'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TAGS=['شغل','مشاريع','محتوى','شخصي','تانية'];
@@ -356,7 +358,7 @@ $('#dPrev').onclick=()=>setDay(addDays(SEL,-1));$('#dNext').onclick=()=>setDay(a
 $('#calPop').addEventListener('click',e=>{if(e.target===e.currentTarget)return closeCal();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.day)setDay(d.day);else if(d.close)closeCal();else if(d.cal){const [y,mo]=calM.split('-').map(Number);calM=iso(new Date(y,mo-1+ +d.cal,1)).slice(0,7);$('#calBody').innerHTML=calHTML()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#calPop').hidden)closeCal()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='link'){$('#bSync').hidden=false;$('#syncBox').hidden=false;$('#syncBox').scrollIntoView({block:'nearest'});return}if(VIEWS.includes(h)&&h!==view)go(h)});
 
 const app=$('#app');
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
@@ -390,7 +392,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 var tok=lsGet(TK),gist=lsGet(GK),syncing=false,again=false,qT=null,needRender=false,lastOk=0;
 const api=(p,o={})=>fetch('https://api.github.com'+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok)throw r.status;return r.status===204?null:r.json()});
-function setSync(t,on){const s=$('#syncTxt');s.textContent=t;s.classList.toggle('on',!!on)}
+function setSync(t,on){if(!SYNCUI&&!tok)t='';const s=$('#syncTxt');s.textContent=t;s.classList.toggle('on',!!on)}
 function busyInApp(){const a=document.activeElement;return a&&app.contains(a)&&((/INPUT|TEXTAREA/.test(a.tagName)&&a.value.trim())||a.isContentEditable)}
 function safeRender(){if(busyInApp())needRender=true;else render()}
 app.addEventListener('focusout',()=>{if(needRender)setTimeout(()=>{if(!busyInApp()){needRender=false;render()}},50)});
@@ -417,6 +419,7 @@ async function sync(){
 function paintSync(){
   const on=!!tok;$('#syncSteps').hidden=on;$('#fSync').hidden=on;$('#bUnsync').hidden=!on;$('#bNow').hidden=!on;
   $('#bSync').textContent=on?'الربط':'ربط الأجهزة';
+  if(!SYNCUI)$('#bSync').hidden=!LINKMODE;
   $('#syncState').textContent=on?'الجهاز ده مربوط. أي حاجة تكتبها بتتحفظ في Gist خاص على حسابك وبتظهر على باقي أجهزتك.':'أي حاجة تكتبها هتتحفظ في Gist خاص على حسابك في GitHub، وكل جهاز مربوط هيشوفها.';
   if(!on)setSync('بياناتك محفوظة على الجهاز ده بس.')}
 $('#bSync').onclick=()=>{const b=$('#syncBox');b.hidden=!b.hidden;$('#bSync').setAttribute('aria-expanded',!b.hidden);if(!b.hidden){b.scrollIntoView({behavior:'smooth',block:'nearest'});if(!tok)$('#tok').focus()}};
@@ -429,6 +432,7 @@ $('#fSync').onsubmit=async e=>{e.preventDefault();const v=$('#tok').value.trim()
 $('#bNow').onclick=()=>sync();
 $('#bUnsync').onclick=()=>{tok=null;gist=null;lsSet(TK,null);lsSet(GK,null);paintSync();toast('اتفك الربط على الجهاز ده. بياناتك لسه موجودة هنا وعلى GitHub.',null)};
 paintSync();
+if(LINKMODE){$('#syncBox').hidden=false;$('#bSync').setAttribute('aria-expanded','true')}
 if(tok){sync()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
 addEventListener('online',()=>sync());

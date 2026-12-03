@@ -120,6 +120,21 @@ button.day{background:none;border:0;padding:0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.toast,.tab,.btn{transition:none}}
 @media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:14px;padding-inline:10px!important;min-height:42px}.tw{gap:4px;padding-inline:8px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
 </style>
+<style id="nody-theme">
+/* Nody pink theme (from the logo gradient #ff55ea → #8800e8) */
+:root{--blue:#e64bdc}
+.cover{background:radial-gradient(ellipse at 15% 10%,#3d0f3c99,transparent 55%),radial-gradient(ellipse at 90% 120%,#4a0f5c66,transparent 60%)}
+button.day,.day{background:linear-gradient(135deg,#ff55ea,#8800e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tab[aria-selected=true],.ghost[aria-pressed=true],.toast button,#dToday,.cd.sel{background:linear-gradient(90deg,#ff55ea,#9a12ec);border-color:transparent;color:#fff}
+.btn:hover{box-shadow:0 6px 28px #ff55ea40}
+.chip.hot{background:#ff55ea22;border-color:#ff55ea80;color:#ffc2f6}
+.note{border-color:#ff55ea55;background:#ff55ea12;color:#ffd6f8}
+.card.pin{background:linear-gradient(135deg,#3f1a45,#10111b);border-color:#ff55ea55}
+.pin .star{color:#ff55ea}
+.sync a{color:#ffb3f3}
+.cd.today{border-color:#ff55ea80}
+.meter i{background:linear-gradient(90deg,#ff55ea,#9a12ec)}
+</style>
 </head>
 <body>
 <header class="cover"><div class="cw">

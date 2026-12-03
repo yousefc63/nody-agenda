@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#090a10">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nody agenda</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same as yousefc63.github.io — dark studio, quiet confidence, one violet accent.
+   IDEA: the portfolio's hero carried into a daily page: big date in the site's display type, violet glow behind it.
+   PICTURE: the working agenda itself — date block on top, the active tab's list right under it.
+   COLOUR and TYPE: site palette #090a10 / #f3f3f5 / #999aa7 / violet #766aff / lines #262630; Lemonada for display, IBM Plex Sans Arabic for text.
+   LAYOUT: hero band with radial glow, sticky pill tabs like the site's filters, one column up to 860px. */
+:root{color-scheme:dark;--bg:#090a10;--paper:#12131b;--field:#14151e;--ink:#f3f3f5;--mute:#999aa7;--line:#262630;--blue:#766aff;--sun:#766aff;--red:#ff6b81;--ok:#4fd197}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.cover{padding:clamp(26px,5vw,56px) max(5vw,16px) 30px;background:radial-gradient(ellipse at 15% 10%,#19133799,transparent 55%),radial-gradient(ellipse at 90% 120%,#29205c66,transparent 60%);border-bottom:1px solid var(--line)}
+.cw{max-width:860px;margin:auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.day{font-family:Lemonada,"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:clamp(72px,13vw,116px);line-height:1;color:var(--blue);letter-spacing:-.03em}
+.dt h1{margin:0;font-family:Lemonada,"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:clamp(26px,5vw,40px);line-height:1.3}
+.dt p{margin:4px 0 0;color:var(--mute)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto}
+.stat{border:1px solid var(--line);background:#0f1018;border-radius:20px;padding:12px 16px;min-width:116px}
+.stat b{display:block;font-size:22px;line-height:1.25;white-space:nowrap;font-weight:500}.stat span{font-size:13px;color:var(--mute)}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(9,10,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tw{max-width:860px;margin:auto;display:flex;gap:8px;padding:10px max(2vw,12px)}
+.tab{flex:1;border:1px solid var(--line);background:transparent;padding:10px 6px;border-radius:30px;font-weight:500;font-size:16px;cursor:pointer;color:var(--mute);min-height:46px;transition:background .2s,color .2s,transform .2s}
+.tab:hover{color:#fff;transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab small{font-size:12px;opacity:.85;margin-inline-start:4px}
+main{max-width:860px;margin:auto;padding:22px max(4vw,14px) 90px}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.form>*{flex:1 1 140px}.form .grow{flex:3 1 260px}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:11px 14px;font-size:16px;min-height:46px;width:100%;color:#fff}
+input::placeholder,textarea::placeholder{color:#6d6e7c}
+input[type=date]{color-scheme:dark}
+textarea{resize:vertical;min-height:72px}
+input:focus,select:focus,textarea:focus,button:focus-visible,[contenteditable]:focus{outline:2px solid var(--blue);outline-offset:2px}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:30px;padding:11px 22px;font-weight:600;cursor:pointer;min-height:46px;flex:0 0 auto;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 28px #766aff40}
+.ghost{border:1px solid var(--line);background:none;color:var(--mute);border-radius:24px;padding:7px 15px;cursor:pointer;min-height:38px;font-size:13px;transition:background .2s,color .2s}
+.ghost:hover{color:#fff;border-color:#42424e}
+.ghost[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ghost:disabled{opacity:.35;cursor:default}
+h2{font-size:17px;font-weight:500;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .n{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute);font-weight:400}
+h2.late{color:var(--red)}
+ul{list-style:none;margin:0;padding:0}
+.it{display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.chk{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid #555565;background:none;cursor:pointer;display:grid;place-items:center;margin-top:2px;transition:border-color .2s}
+.chk:hover{border-color:var(--blue)}
+.done .chk{background:var(--blue);border-color:var(--blue)}.done .chk::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.done .txt{text-decoration:line-through;color:var(--mute)}
+.txt{flex:1;padding:3px 0;overflow-wrap:anywhere;border-radius:6px}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:3px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.chip.hot{background:#766aff26;border-color:#766aff80;color:#c9c3ff}
+.x{border:0;background:none;color:#6d6e7c;cursor:pointer;width:40px;height:40px;border-radius:50%;font-size:20px;flex:none}
+.x:hover{background:var(--paper);color:var(--red)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters input{flex:1 1 180px;min-height:40px;width:auto;border-radius:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 8px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+.card:hover{border-color:#3a3a48}
+.card.pin{background:linear-gradient(135deg,#262447,#10111b);border-color:#766aff55}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.star{border:0;background:none;cursor:pointer;width:40px;height:40px;border-radius:50%;font-size:19px;color:#6d6e7c}
+.pin .star{color:var(--blue)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px}
+.box .big{font-size:clamp(24px,5vw,32px);font-weight:500;line-height:1.25;white-space:nowrap}
+.box .lab{font-size:13px;color:var(--mute)}
+.month{display:flex;align-items:center;gap:8px;margin:6px 0 14px}
+.month b{font-size:17px;font-weight:500;flex:1;text-align:center}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.meter.over i{background:var(--red)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:99px}
+.amt{font-weight:500;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.empty{color:var(--mute);text-align:center;padding:28px 10px;border:1px dashed var(--line);border-radius:20px}
+.note{border:1px solid #766aff55;background:#766aff14;border-radius:20px;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:14px;color:#d6d2ff}
+details summary{cursor:pointer;color:var(--mute);padding:12px 0;font-weight:500}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:#171720;border:1px solid var(--line);color:var(--ink);border-radius:30px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;transform:translateY(160%);transition:transform .25s;z-index:9;box-shadow:0 10px 40px #0008}
+.toast.on{transform:none}
+.toast button{background:var(--blue);color:#fff;border:0;border-radius:24px;padding:8px 16px;font-weight:600;cursor:pointer}
+.foot{max-width:860px;margin:-60px auto 40px;padding:0 max(4vw,14px);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}.foot span{flex:1 1 220px}
+.status{position:fixed;bottom:10px;inset-inline-start:12px;font-size:12px;color:#6d6e7c}
+@media(prefers-reduced-motion:reduce){.toast,.tab,.btn{transition:none}}
+@media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:15px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="cw">
+  <div class="day" id="dNum">1</div>
+  <div class="dt"><h1 id="dName">Nody agenda</h1><p id="dSub"></p></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<nav class="tabs"><div class="tw" role="tablist">
+  <button class="tab" role="tab" id="t-ideas" data-v="ideas">أفكار<small id="c-ideas"></small></button>
+  <button class="tab" role="tab" id="t-tasks" data-v="tasks">مهام<small id="c-tasks"></small></button>
+  <button class="tab" role="tab" id="t-exp" data-v="exp">مصاريف<small id="c-exp"></small></button>
+</div></nav>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">تراجع</button></div>
+<div class="status" id="st"></div>
+<footer class="foot"><span>بياناتك محفوظة في المتصفح ده. خد نسخة عشان تنقلها لجهاز تاني.</span><button class="ghost" id="bExp">تصدير نسخة</button><button class="ghost" id="bImp">استيراد نسخة</button><input type="file" id="fImp" accept=".json,application/json" hidden></footer>
+<script type="application/json" id="data">{"v":1,"savedAt":0,"budget":0,"ideas":[{"id":"e1","text":"سلسلة ريلز عن مباني مصرية قديمة اتعمل لها ترميم","tag":"محتوى","star":true,"ts":1,"ex":true},{"id":"e2","text":"باقة مونتاج شهرية للعملاء الصغيرين بسعر ثابت","tag":"شغل","star":false,"ts":2,"ex":true}],"tasks":[{"id":"e3","text":"تسليم أول نسخة من الفيديو للعميل","due":"","pri":"hot","done":false,"ts":3,"ex":true},{"id":"e4","text":"مراجعة لوحات المشروع","due":"","pri":"","done":false,"ts":4,"ex":true}],"exp":[{"id":"e5","amt":45,"note":"قهوة وفطار","cat":"أكل وشرب","date":"","ts":5,"ex":true},{"id":"e6","amt":30,"note":"مواصلات الكلية","cat":"مواصلات","date":"","ts":6,"ex":true}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.toLocaleDateString('en-CA');
+const TODAY=iso(new Date());
+const L='ar-EG-u-nu-latn';
+const pd=s=>new Date(s+'T00:00');
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const rel=s=>!s?'':s===TODAY?'النهارده':s===addDays(TODAY,1)?'بكره':s===addDays(TODAY,-1)?'امبارح':pd(s).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
+const money=n=>(Math.round(n*100)/100).toLocaleString('en')+' ج.م';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const TAGS=['شغل','مشاريع','محتوى','شخصي','تانية'];
+const CATS=[['أكل وشرب','#ff9f6b'],['مواصلات','#5ccfe0'],['شغل ومعدات','#766aff'],['فواتير واشتراكات','#c08bff'],['بيت','#4fd197'],['خروج','#ff6fa5'],['تانية','#999aa7']];
+const catColor=c=>(CATS.find(x=>x[0]===c)||CATS[6])[1];
+
+let S;try{S=JSON.parse($('#data').textContent)}catch(e){S={v:1,savedAt:0,budget:0,ideas:[],tasks:[],exp:[]}}
+// example rows get today's date so they look live
+S.tasks.forEach(t=>{if(t.ex&&!t.due)t.due=TODAY});S.exp.forEach(x=>{if(x.ex&&!x.date)x.date=TODAY});
+let local=null;try{local=JSON.parse(localStorage.getItem('nody-agenda-state')||'null')}catch(e){}
+if(local&&Array.isArray(local.tasks))S=local;
+
+let view=['ideas','tasks','exp'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('nody-agenda-tab')||'tasks'}catch(e){return 'tasks'}})();
+let ideaTag='',ideaQ='',month=TODAY.slice(0,7),undo=null;
+
+const st=t=>{$('#st').textContent=t};
+function save(){S.savedAt=Date.now();try{localStorage.setItem('nody-agenda-state',JSON.stringify(S));st('محفوظ ✓')}catch(e){st('المتصفح مش سامح بالحفظ')}}
+function backup(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nody-agenda-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#bExp').onclick=backup;
+$('#bImp').onclick=()=>$('#fImp').click();
+$('#fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.ideas)||!Array.isArray(d.exp))throw 0;const old=S;S=d;save();render();toast('اترجعت النسخة',()=>{S=old})}).catch(()=>toast('الملف ده مش نسخة من الأجندة',null));e.target.value=''};
+function toast(msg,fn){undo=fn;$('#tUndo').hidden=!fn;$('#tMsg').textContent=msg;$('#toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+$('#tUndo').onclick=()=>{if(undo){undo();undo=null;save();render()}$('#toast').classList.remove('on')};
+function del(list,id,label){const arr=S[list],i=arr.findIndex(x=>x.id===id);if(i<0)return;const [it]=arr.splice(i,1);save();render();toast('اتمسح: '+label,()=>arr.splice(i,0,it))}
+
+function header(){
+  const d=new Date();
+  $('#dNum').textContent=d.getDate();
+  $('#dName').textContent=d.toLocaleDateString(L,{weekday:'long'});
+  $('#dSub').textContent=d.toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
+  const left=S.tasks.filter(t=>!t.done&&t.due&&t.due<=TODAY).length;
+  const spent=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
+  $('#stats').innerHTML=`<div class="stat"><b>${left}</b><span>مهام للنهارده</span></div><div class="stat"><b>${esc(money(spent))}</b><span>صرفت النهارده</span></div><div class="stat"><b>${S.ideas.length}</b><span>فكرة متسجلة</span></div>`;
+  $('#c-ideas').textContent=S.ideas.length||'';$('#c-tasks').textContent=S.tasks.filter(t=>!t.done).length||'';$('#c-exp').textContent='';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view))
+}
+const exNote=()=>[...S.ideas,...S.tasks,...S.exp].some(x=>x.ex)?`<div class="note"><span>الحاجات اللي موجودة دلوقتي أمثلة عشان تشوف الشكل.</span><button class="ghost" data-act="clearEx">امسح الأمثلة</button></div>`:'';
+
+function vIdeas(){
+  const q=ideaQ.trim();
+  const list=S.ideas.filter(i=>(!ideaTag||i.tag===ideaTag)&&(!q||i.text.includes(q))).sort((a,b)=>(b.star-a.star)||(b.ts-a.ts));
+  return `${exNote()}<form class="form" id="fIdea"><textarea class="grow" id="iText" placeholder="إيه الفكرة اللي جت في بالك؟" required></textarea>
+  <select id="iTag" aria-label="التصنيف">${TAGS.map(t=>`<option>${t}</option>`).join('')}</select><button class="btn">ضيف الفكرة</button></form>
+  <div class="filters"><button class="ghost" data-tag="" aria-pressed="${!ideaTag}">الكل</button>${TAGS.map(t=>`<button class="ghost" data-tag="${t}" aria-pressed="${ideaTag===t}">${t}</button>`).join('')}
+  <input type="search" id="iQ" placeholder="دوّر في أفكارك" value="${esc(ideaQ)}"></div>
+  ${list.length?`<div class="grid">${list.map(i=>`<div class="card${i.star?' pin':''}"><div class="txt" contenteditable="plaintext-only" data-edit="ideas" data-id="${esc(i.id)}">${esc(i.text)}</div>
+  <div class="row"><div class="meta"><span class="chip">${esc(i.tag)}</span><span>${i.ts>100?esc(rel(iso(new Date(i.ts)))):''}</span></div>
+  <div><button class="star" data-star="${esc(i.id)}" aria-label="تثبيت">${i.star?'★':'☆'}</button><button class="x" data-del="ideas" data-id="${esc(i.id)}" aria-label="مسح">×</button></div></div></div>`).join('')}</div>`
+  :`<div class="empty">${S.ideas.length?'مفيش أفكار بالفلتر ده':'لسه مفيش أفكار. اكتب أول فكرة فوق 👆'}</div>`}`;
+}
+function taskLi(t){return `<li class="it${t.done?' done':''}"><button class="chk" data-chk="${esc(t.id)}" aria-label="${t.done?'رجّعها':'خلصت'}"></button>
+  <div style="flex:1"><div class="txt" contenteditable="plaintext-only" data-edit="tasks" data-id="${esc(t.id)}">${esc(t.text)}</div>
+  <div class="meta">${t.pri==='hot'?'<span class="chip hot">مهم</span>':''}${t.due?`<span class="chip">${esc(rel(t.due))}</span>`:''}</div></div>
+  <button class="x" data-del="tasks" data-id="${esc(t.id)}" aria-label="مسح">×</button></li>`}
+function vTasks(){
+  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>((b.pri==='hot')-(a.pri==='hot'))||(a.due||'9').localeCompare(b.due||'9')||a.ts-b.ts);
+  const late=open.filter(t=>t.due&&t.due<TODAY),today=open.filter(t=>t.due===TODAY),next=open.filter(t=>!t.due||t.due>TODAY);
+  const done=S.tasks.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  const sec=(title,arr,cls='')=>arr.length?`<h2 class="${cls}">${title}<span class="n">${arr.length}</span></h2><ul>${arr.map(taskLi).join('')}</ul>`:'';
+  return `${exNote()}<form class="form" id="fTask"><input class="grow" id="kText" placeholder="مهمة جديدة… مثلاً: أكلم العميل" required>
+  <input type="date" id="kDue" value="${TODAY}" aria-label="الميعاد"><select id="kPri" aria-label="الأهمية"><option value="">عادي</option><option value="hot">مهم</option></select><button class="btn">ضيف</button></form>
+  ${open.length?sec('متأخرة',late,'late')+sec('النهارده',today)+sec('جاية بعدين',next):`<div class="empty">${done.length?'خلصت كل مهامك 🎉':'مفيش مهام. ضيف أول مهمة فوق'}</div>`}
+  ${done.length?`<details><summary>اللي خلص (${done.length})</summary><ul>${done.slice(0,40).map(taskLi).join('')}</ul></details>`:''}`;
+}
+function vExp(){
+  const m=S.exp.filter(x=>x.date.startsWith(month));
+  const tot=m.reduce((a,x)=>a+x.amt,0);
+  const days=[...new Set(m.map(x=>x.date))].sort().reverse();
+  const byCat=CATS.map(([c,col])=>[c,col,m.filter(x=>x.cat===c).reduce((a,x)=>a+x.amt,0)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
+  const max=byCat.length?byCat[0][2]:1;
+  const mName=pd(month+'-01').toLocaleDateString(L,{month:'long',year:'numeric'});
+  const isNow=month===TODAY.slice(0,7);
+  const todayTot=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
+  const b=+S.budget||0,pct=b?Math.min(100,tot/b*100):0;
+  return `${exNote()}<form class="form" id="fExp"><input id="xAmt" inputmode="decimal" placeholder="المبلغ" required aria-label="المبلغ">
+  <input class="grow" id="xNote" placeholder="اتصرف على إيه؟"><select id="xCat" aria-label="البند">${CATS.map(c=>`<option>${c[0]}</option>`).join('')}</select>
+  <input type="date" id="xDate" value="${TODAY}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
+  <div class="month"><button class="ghost" data-mon="-1" aria-label="الشهر اللي فات">→</button><b>${esc(mName)}</b><button class="ghost" data-mon="1" aria-label="الشهر الجاي" ${isNow?'disabled':''}>←</button></div>
+  <div class="sum"><div class="box"><div class="lab">إجمالي الشهر</div><div class="big amt">${esc(money(tot))}</div>
+  ${b?`<div class="meter${tot>b?' over':''}"><i style="width:${pct}%"></i></div><div class="lab">${tot>b?'عديت الميزانية بـ '+esc(money(tot-b)):'فاضل '+esc(money(b-tot))+' من '+esc(money(b))}</div>`:''}</div>
+  ${isNow?`<div class="box"><div class="lab">النهارده</div><div class="big amt">${esc(money(todayTot))}</div></div>`:''}
+  <div class="box"><label class="lab" for="xBud">ميزانية الشهر (اختياري)</label><input id="xBud" inputmode="decimal" value="${b||''}" placeholder="مثلاً 3000" style="margin-top:6px"></div></div>
+  ${byCat.length?`<div class="box"><div class="lab" style="margin-bottom:8px">صرفت على إيه الشهر ده</div><div class="bars">${byCat.map(([c,col,v])=>`<div class="bar"><span>${esc(c)}</span><div class="tr"><i style="width:${v/max*100}%;background:${col}"></i></div><span class="amt">${esc(money(v))}</span></div>`).join('')}</div></div>`:''}
+  ${days.length?days.map(d=>{const xs=m.filter(x=>x.date===d).sort((a,b)=>b.ts-a.ts);return `<h2>${esc(rel(d))}<span class="n amt">${esc(money(xs.reduce((a,x)=>a+x.amt,0)))}</span></h2><ul>${xs.map(x=>`<li class="it"><span style="width:12px;height:12px;border-radius:4px;background:${catColor(x.cat)};margin-top:9px;flex:none"></span>
+  <div style="flex:1"><div class="txt">${esc(x.note||x.cat)}</div><div class="meta"><span class="chip">${esc(x.cat)}</span></div></div><span class="amt" style="padding-top:3px">${esc(money(x.amt))}</span>
+  <button class="x" data-del="exp" data-id="${esc(x.id)}" aria-label="مسح">×</button></li>`).join('')}</ul>`}).join(''):`<div class="empty" style="margin-top:14px">مفيش مصاريف متسجلة في الشهر ده</div>`}`;
+}
+function render(){header();$('#app').innerHTML=view==='ideas'?vIdeas():view==='tasks'?vTasks():vExp()}
+
+function go(v){view=v;try{localStorage.setItem('nody-agenda-tab',v)}catch(e){}if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['ideas','tasks','exp'].includes(h)&&h!==view)go(h)});
+
+const app=$('#app');
+app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+  if(f==='fIdea'){const t=$('#iText').value.trim();if(!t)return;S.ideas.push({id:uid(),text:t,tag:$('#iTag').value,star:false,ts:Date.now()});$('#iText').value=''}
+  if(f==='fTask'){const t=$('#kText').value.trim();if(!t)return;S.tasks.push({id:uid(),text:t,due:$('#kDue').value,pri:$('#kPri').value,done:false,ts:Date.now()});$('#kText').value=''}
+  if(f==='fExp'){const a=parseFloat($('#xAmt').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));if(!(a>0)){$('#xAmt').focus();return}
+    const date=$('#xDate').value||TODAY;S.exp.push({id:uid(),amt:a,note:$('#xNote').value.trim(),cat:$('#xCat').value,date,ts:Date.now()});month=date.slice(0,7);$('#xAmt').value='';$('#xNote').value=''}
+  save();render();const first=app.querySelector('textarea,input');if(first)first.focus()});
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.del){const it=S[d.del].find(x=>x.id===d.id);del(d.del,d.id,(it.text||it.note||it.cat||'').slice(0,30))}
+  else if(d.chk){const it=S.tasks.find(x=>x.id===d.chk);it.done=!it.done;it.doneAt=it.done?Date.now():0;save();render()}
+  else if(d.star){const it=S.ideas.find(x=>x.id===d.star);it.star=!it.star;save();render()}
+  else if('tag' in d){ideaTag=d.tag;render()}
+  else if(d.mon){const [y,mo]=month.split('-').map(Number);const n=new Date(y,mo-1+ +d.mon,1);const s=iso(n).slice(0,7);if(s<=TODAY.slice(0,7)){month=s;render()}}
+  else if(d.act==='clearEx'){const keep={ideas:S.ideas,tasks:S.tasks,exp:S.exp};const old=JSON.parse(JSON.stringify(keep));['ideas','tasks','exp'].forEach(k=>S[k]=S[k].filter(x=>!x.ex));save();render();toast('اتمسحت الأمثلة',()=>{S.ideas=old.ideas;S.tasks=old.tasks;S.exp=old.exp})}
+});
+app.addEventListener('input',e=>{if(e.target.id==='iQ'){ideaQ=e.target.value;const p=e.target.selectionStart;render();const q=$('#iQ');q.focus();q.setSelectionRange(p,p)}});
+app.addEventListener('change',e=>{if(e.target.id==='xBud'){S.budget=parseFloat(e.target.value)||0;save();render()}});
+app.addEventListener('focusout',e=>{const el=e.target;if(!el.dataset||!el.dataset.edit)return;const it=S[el.dataset.edit].find(x=>x.id===el.dataset.id);const v=el.textContent.trim();
+  if(it&&v&&v!==it.text){it.text=v;delete it.ex;save()}else if(it&&!v)el.textContent=it.text});
+app.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.edit&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.blur()}});
+
+go(view);
+st('');
+}
+</script>
+</body>
+</html>

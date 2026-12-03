@@ -31,8 +31,8 @@ button{-webkit-tap-highlight-color:transparent}
 .stat{border:1px solid var(--line);background:#0f1018;border-radius:20px;padding:12px 16px;min-width:116px}
 .stat b{display:block;font-size:22px;line-height:1.25;white-space:nowrap;font-weight:500}.stat span{font-size:13px;color:var(--mute)}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(9,10,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.tw{max-width:860px;margin:auto;display:flex;gap:8px;padding:10px max(2vw,12px)}
-.tab{flex:1;border:1px solid var(--line);background:transparent;padding:10px 6px;border-radius:30px;font-weight:500;font-size:16px;cursor:pointer;color:var(--mute);min-height:46px;transition:background .2s,color .2s,transform .2s}
+.tw{max-width:860px;margin:auto;display:flex;gap:6px;padding:10px max(2vw,12px);overflow-x:auto;scrollbar-width:none}.tw::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;white-space:nowrap;padding-inline:14px!important;border:1px solid var(--line);background:transparent;padding:10px 6px;border-radius:30px;font-weight:500;font-size:16px;cursor:pointer;color:var(--mute);min-height:46px;transition:background .2s,color .2s,transform .2s}
 .tab:hover{color:#fff;transform:translateY(-2px)}
 .tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .tab small{font-size:12px;opacity:.85;margin-inline-start:4px}
@@ -93,9 +93,28 @@ details summary{cursor:pointer;color:var(--mute);padding:12px 0;font-weight:500}
 .toast.on{transform:none}
 .toast button{background:var(--blue);color:#fff;border:0;border-radius:24px;padding:8px 16px;font-weight:600;cursor:pointer}
 .foot{max-width:860px;margin:-60px auto 40px;padding:0 max(4vw,14px);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}.foot span{flex:1 1 220px}
+[hidden]{display:none!important}
+.sync{max-width:820px;width:calc(100% - 28px);margin:0 auto 60px;padding:18px max(4vw,14px);border:1px solid var(--line);border-radius:24px;background:var(--paper)}
+.sync h3{margin:0 0 6px;font-size:17px;font-weight:600}.sync ol{margin:10px 0 14px;padding-inline-start:20px;font-size:14px;color:var(--mute)}.sync li{margin:4px 0}.sync a{color:#c9c3ff}
+.sync form{display:flex;gap:8px;flex-wrap:wrap}.sync form input{flex:1 1 220px;direction:ltr}.err{color:var(--red);font-size:13px;margin:8px 0 0;min-height:1em}.srow{display:flex;gap:8px;flex-wrap:wrap}
+#syncTxt.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-end:7px}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;margin-bottom:18px}
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.calh b{flex:1;text-align:center;font-weight:500}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cg .wd{font-size:12px;color:var(--mute);padding:4px 0}
+.cd{border:1px solid transparent;background:none;border-radius:14px;min-height:50px;padding:6px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:15px}
+.cd:hover{border-color:var(--line)}.cd.out{visibility:hidden}.cd.fut{color:#55566a}
+.cd.today{border-color:#766aff80}.cd.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
+.dayhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.dayhead h2{margin:0;flex:1 1 200px;font-size:20px}
+.dayhead input{width:auto;min-height:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mute);white-space:nowrap}.chips b{color:var(--ink);font-weight:500}
+.plus{color:var(--ok)}.minus{color:var(--red)}
+.dt,.day{cursor:pointer}
 .status{position:fixed;bottom:10px;inset-inline-start:12px;font-size:12px;color:#6d6e7c}
 @media(prefers-reduced-motion:reduce){.toast,.tab,.btn{transition:none}}
-@media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:15px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
+@media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:14px;padding-inline:10px!important;min-height:42px}.tw{gap:4px;padding-inline:8px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
 </style>
 </head>
 <body>
@@ -108,11 +127,25 @@ details summary{cursor:pointer;color:var(--mute);padding:12px 0;font-weight:500}
   <button class="tab" role="tab" id="t-ideas" data-v="ideas">أفكار<small id="c-ideas"></small></button>
   <button class="tab" role="tab" id="t-tasks" data-v="tasks">مهام<small id="c-tasks"></small></button>
   <button class="tab" role="tab" id="t-exp" data-v="exp">مصاريف<small id="c-exp"></small></button>
+  <button class="tab" role="tab" id="t-inc" data-v="inc">دخل<small id="c-inc"></small></button>
+  <button class="tab" role="tab" id="t-days" data-v="days">يوم بيوم</button>
 </div></nav>
 <main id="app"></main>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">تراجع</button></div>
 <div class="status" id="st"></div>
-<footer class="foot"><span>بياناتك محفوظة في المتصفح ده. خد نسخة عشان تنقلها لجهاز تاني.</span><button class="ghost" id="bExp">تصدير نسخة</button><button class="ghost" id="bImp">استيراد نسخة</button><input type="file" id="fImp" accept=".json,application/json" hidden></footer>
+<footer class="foot"><span id="syncTxt">بياناتك محفوظة على الجهاز ده بس.</span><button class="ghost" id="bSync" aria-expanded="false">ربط الأجهزة</button><button class="ghost" id="bExp">تصدير نسخة</button><button class="ghost" id="bImp">استيراد نسخة</button><input type="file" id="fImp" accept=".json,application/json" hidden></footer>
+<section class="sync" id="syncBox" hidden>
+  <h3>ربط الفون واللاب</h3>
+  <p class="lab" id="syncState">أي حاجة تكتبها هتتحفظ في Gist خاص على حسابك في GitHub، وكل جهاز مربوط هيشوفها.</p>
+  <ol id="syncSteps">
+    <li>افتح <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Agenda%20sync" target="_blank" rel="noopener">صفحة عمل التوكن على GitHub</a> (لازم تكون عامل تسجيل دخول).</li>
+    <li>من Expiration اختار <b>No expiration</b>، وخلي العلامة على <b>gist</b> بس، ودوس <b>Generate token</b>.</li>
+    <li>انسخ الكود اللي هيظهر (بيبدأ بـ ghp_) وحطه هنا. اعمل نفس الخطوة على كل جهاز، وتقدر تستخدم نفس الكود.</li>
+  </ol>
+  <form id="fSync"><input type="password" id="tok" placeholder="ghp_…" autocomplete="off" spellcheck="false" aria-label="التوكن"><button class="btn">اربط</button></form>
+  <p class="err" id="syncErr" role="alert"></p>
+  <div class="srow"><button class="ghost" id="bNow" hidden>زامن دلوقتي</button><button class="ghost" id="bUnsync" hidden>فك الربط على الجهاز ده</button></div>
+</section>
 <script type="application/json" id="data">{"v":1,"savedAt":0,"budget":0,"ideas":[{"id":"e1","text":"سلسلة ريلز عن مباني مصرية قديمة اتعمل لها ترميم","tag":"محتوى","star":true,"ts":1,"ex":true},{"id":"e2","text":"باقة مونتاج شهرية للعملاء الصغيرين بسعر ثابت","tag":"شغل","star":false,"ts":2,"ex":true}],"tasks":[{"id":"e3","text":"تسليم أول نسخة من الفيديو للعميل","due":"","pri":"hot","done":false,"ts":3,"ex":true},{"id":"e4","text":"مراجعة لوحات المشروع","due":"","pri":"","done":false,"ts":4,"ex":true}],"exp":[{"id":"e5","amt":45,"note":"قهوة وفطار","cat":"أكل وشرب","date":"","ts":5,"ex":true},{"id":"e6","amt":30,"note":"مواصلات الكلية","cat":"مواصلات","date":"","ts":6,"ex":true}]}</script>
 <script>
 {
@@ -125,29 +158,46 @@ const pd=s=>new Date(s+'T00:00');
 const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
 const rel=s=>!s?'':s===TODAY?'النهارده':s===addDays(TODAY,1)?'بكره':s===addDays(TODAY,-1)?'امبارح':pd(s).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
 const money=n=>(Math.round(n*100)/100).toLocaleString('en')+' ج.م';
+const APP='nody-agenda';
+const VIEWS=['ideas','tasks','exp','inc','days'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TAGS=['شغل','مشاريع','محتوى','شخصي','تانية'];
 const CATS=[['أكل وشرب','#ff9f6b'],['مواصلات','#5ccfe0'],['شغل ومعدات','#766aff'],['فواتير واشتراكات','#c08bff'],['بيت','#4fd197'],['خروج','#ff6fa5'],['تانية','#999aa7']];
 const catColor=c=>(CATS.find(x=>x[0]===c)||CATS[6])[1];
+const INCS=[['شغل وفري لانس','#4fd197'],['مرتب','#5ccfe0'],['مشروع','#766aff'],['هدية','#ff6fa5'],['تانية','#999aa7']];
+const incColor=c=>(INCS.find(x=>x[0]===c)||INCS[4])[1];
+const LISTS=['ideas','tasks','exp','inc'];
 
 let S;try{S=JSON.parse($('#data').textContent)}catch(e){S={v:1,savedAt:0,budget:0,ideas:[],tasks:[],exp:[]}}
 // example rows get today's date so they look live
 S.tasks.forEach(t=>{if(t.ex&&!t.due)t.due=TODAY});S.exp.forEach(x=>{if(x.ex&&!x.date)x.date=TODAY});
-let local=null;try{local=JSON.parse(localStorage.getItem('nody-agenda-state')||'null')}catch(e){}
+let local=null;try{local=JSON.parse(localStorage.getItem(APP+'-state')||'null')}catch(e){}
 if(local&&Array.isArray(local.tasks))S=local;
+if(!S.del)S.del={};
+if(!Array.isArray(S.inc))S.inc=[];
 
-let view=['ideas','tasks','exp'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('nody-agenda-tab')||'tasks'}catch(e){return 'tasks'}})();
-let ideaTag='',ideaQ='',month=TODAY.slice(0,7),undo=null;
+let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem(APP+'-tab')||'tasks'}catch(e){return 'tasks'}})();
+let ideaTag='',ideaQ='',month=TODAY.slice(0,7),undo=null,SEL=TODAY,calM=TODAY.slice(0,7);
 
 const st=t=>{$('#st').textContent=t};
-function save(){S.savedAt=Date.now();try{localStorage.setItem('nody-agenda-state',JSON.stringify(S));st('محفوظ ✓')}catch(e){st('المتصفح مش سامح بالحفظ')}}
-function backup(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nody-agenda-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function persist(){try{localStorage.setItem(APP+'-state',JSON.stringify(S));return true}catch(e){st('المتصفح مش سامح بالحفظ');return false}}
+function save(){S.savedAt=Date.now();if(persist())st(tok?'':'محفوظ ✓');queueSync()}
+const now=()=>Date.now();
+const U=x=>x.u||x.ts||0;
+function merge(a,b){
+  const del={...(a.del||{})};for(const [k,v] of Object.entries(b.del||{}))if(!(del[k]>=v))del[k]=v;
+  const out={v:1,savedAt:Math.max(a.savedAt||0,b.savedAt||0),del};
+  for(const L of LISTS){const m=new Map();for(const x of [...(a[L]||[]),...(b[L]||[])]){const o=m.get(x.id);if(!o||U(x)>U(o))m.set(x.id,x)}out[L]=[...m.values()].filter(x=>!(del[x.id]>=U(x)))}
+  const ab=a.budgetU||0,bb=b.budgetU||0;out.budget=bb>ab?b.budget:(a.budget||0);out.budgetU=Math.max(ab,bb);
+  return out}
+const canon=x=>JSON.stringify({b:x.budget||0,d:Object.keys(x.del||{}).sort().map(k=>[k,x.del[k]]),l:LISTS.map(L=>[...(x[L]||[])].sort((p,q)=>p.id<q.id?-1:1))});
+function backup(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=APP+'-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#bExp').onclick=backup;
 $('#bImp').onclick=()=>$('#fImp').click();
-$('#fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.ideas)||!Array.isArray(d.exp))throw 0;const old=S;S=d;save();render();toast('اترجعت النسخة',()=>{S=old})}).catch(()=>toast('الملف ده مش نسخة من الأجندة',null));e.target.value=''};
+$('#fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.ideas)||!Array.isArray(d.exp))throw 0;if(!Array.isArray(d.inc))d.inc=[];const old=S;S=merge(S,d);save();render();toast('اتدمجت النسخة مع بياناتك',()=>{S=old})}).catch(()=>toast('الملف ده مش نسخة من الأجندة',null));e.target.value=''};
 function toast(msg,fn){undo=fn;$('#tUndo').hidden=!fn;$('#tMsg').textContent=msg;$('#toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
 $('#tUndo').onclick=()=>{if(undo){undo();undo=null;save();render()}$('#toast').classList.remove('on')};
-function del(list,id,label){const arr=S[list],i=arr.findIndex(x=>x.id===id);if(i<0)return;const [it]=arr.splice(i,1);save();render();toast('اتمسح: '+label,()=>arr.splice(i,0,it))}
+function del(list,id,label){const i=S[list].findIndex(x=>x.id===id);if(i<0)return;const [it]=S[list].splice(i,1);S.del[id]=now();save();render();toast('اتمسح: '+label,()=>{delete S.del[id];it.u=now();S[list].splice(Math.min(i,S[list].length),0,it)})}
 
 function header(){
   const d=new Date();
@@ -157,10 +207,10 @@ function header(){
   const left=S.tasks.filter(t=>!t.done&&t.due&&t.due<=TODAY).length;
   const spent=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
   $('#stats').innerHTML=`<div class="stat"><b>${left}</b><span>مهام للنهارده</span></div><div class="stat"><b>${esc(money(spent))}</b><span>صرفت النهارده</span></div><div class="stat"><b>${S.ideas.length}</b><span>فكرة متسجلة</span></div>`;
-  $('#c-ideas').textContent=S.ideas.length||'';$('#c-tasks').textContent=S.tasks.filter(t=>!t.done).length||'';$('#c-exp').textContent='';
+  $('#c-ideas').textContent=S.ideas.length||'';$('#c-tasks').textContent=S.tasks.filter(t=>!t.done).length||'';$('#c-exp').textContent='';$('#c-inc').textContent='';
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view))
 }
-const exNote=()=>[...S.ideas,...S.tasks,...S.exp].some(x=>x.ex)?`<div class="note"><span>الحاجات اللي موجودة دلوقتي أمثلة عشان تشوف الشكل.</span><button class="ghost" data-act="clearEx">امسح الأمثلة</button></div>`:'';
+const exNote=()=>[...S.ideas,...S.tasks,...S.exp,...S.inc].some(x=>x.ex)?`<div class="note"><span>الحاجات اللي موجودة دلوقتي أمثلة عشان تشوف الشكل.</span><button class="ghost" data-act="clearEx">امسح الأمثلة</button></div>`:'';
 
 function vIdeas(){
   const q=ideaQ.trim();
@@ -169,9 +219,7 @@ function vIdeas(){
   <select id="iTag" aria-label="التصنيف">${TAGS.map(t=>`<option>${t}</option>`).join('')}</select><button class="btn">ضيف الفكرة</button></form>
   <div class="filters"><button class="ghost" data-tag="" aria-pressed="${!ideaTag}">الكل</button>${TAGS.map(t=>`<button class="ghost" data-tag="${t}" aria-pressed="${ideaTag===t}">${t}</button>`).join('')}
   <input type="search" id="iQ" placeholder="دوّر في أفكارك" value="${esc(ideaQ)}"></div>
-  ${list.length?`<div class="grid">${list.map(i=>`<div class="card${i.star?' pin':''}"><div class="txt" contenteditable="plaintext-only" data-edit="ideas" data-id="${esc(i.id)}">${esc(i.text)}</div>
-  <div class="row"><div class="meta"><span class="chip">${esc(i.tag)}</span><span>${i.ts>100?esc(rel(iso(new Date(i.ts)))):''}</span></div>
-  <div><button class="star" data-star="${esc(i.id)}" aria-label="تثبيت">${i.star?'★':'☆'}</button><button class="x" data-del="ideas" data-id="${esc(i.id)}" aria-label="مسح">×</button></div></div></div>`).join('')}</div>`
+  ${list.length?`<div class="grid">${list.map(ideaCard).join('')}</div>`
   :`<div class="empty">${S.ideas.length?'مفيش أفكار بالفلتر ده':'لسه مفيش أفكار. اكتب أول فكرة فوق 👆'}</div>`}`;
 }
 function taskLi(t){return `<li class="it${t.done?' done':''}"><button class="chk" data-chk="${esc(t.id)}" aria-label="${t.done?'رجّعها':'خلصت'}"></button>
@@ -188,58 +236,161 @@ function vTasks(){
   ${open.length?sec('متأخرة',late,'late')+sec('النهارده',today)+sec('جاية بعدين',next):`<div class="empty">${done.length?'خلصت كل مهامك 🎉':'مفيش مهام. ضيف أول مهمة فوق'}</div>`}
   ${done.length?`<details><summary>اللي خلص (${done.length})</summary><ul>${done.slice(0,40).map(taskLi).join('')}</ul></details>`:''}`;
 }
+const sum=xs=>xs.reduce((a,x)=>a+(+x.amt||0),0);
+const dayOfTs=t=>t>100?iso(new Date(t)):'';
+function ideaCard(i){return `<div class="card${i.star?' pin':''}"><div class="txt" contenteditable="plaintext-only" data-edit="ideas" data-id="${esc(i.id)}">${esc(i.text)}</div>
+  <div class="row"><div class="meta"><span class="chip">${esc(i.tag)}</span><span>${i.ts>100?esc(rel(dayOfTs(i.ts))):''}</span></div>
+  <div><button class="star" data-star="${esc(i.id)}" aria-label="تثبيت">${i.star?'★':'☆'}</button><button class="x" data-del="ideas" data-id="${esc(i.id)}" aria-label="مسح">×</button></div></div></div>`}
+function moneyRow(x,list){const col=list==='inc'?incColor(x.cat):catColor(x.cat);return `<li class="it"><span style="width:12px;height:12px;border-radius:4px;background:${col};margin-top:9px;flex:none"></span>
+  <div style="flex:1"><div class="txt">${esc(x.note||x.cat)}</div><div class="meta"><span class="chip">${esc(x.cat)}</span></div></div><span class="amt ${list==='inc'?'plus':''}" style="padding-top:3px">${list==='inc'?'+':''}${esc(money(x.amt))}</span>
+  <button class="x" data-del="${list}" data-id="${esc(x.id)}" aria-label="مسح">×</button></li>`}
+function monthNav(){const isNow=month===TODAY.slice(0,7);const mName=pd(month+'-01').toLocaleDateString(L,{month:'long',year:'numeric'});
+  return `<div class="month"><button class="ghost" data-mon="-1" aria-label="الشهر اللي فات">→</button><b>${esc(mName)}</b><button class="ghost" data-mon="1" aria-label="الشهر الجاي" ${isNow?'disabled':''}>←</button></div>`}
+function bars(xs,cats){const by=cats.map(([c,col])=>[c,col,sum(xs.filter(x=>x.cat===c))]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);const max=by.length?by[0][2]:1;
+  return by.length?`<div class="bars">${by.map(([c,col,v])=>`<div class="bar"><span>${esc(c)}</span><div class="tr"><i style="width:${v/max*100}%;background:${col}"></i></div><span class="amt">${esc(money(v))}</span></div>`).join('')}</div>`:''}
+function byDays(xs,list,emptyMsg){const days=[...new Set(xs.map(x=>x.date))].sort().reverse();
+  return days.length?days.map(d=>{const ys=xs.filter(x=>x.date===d).sort((a,b)=>b.ts-a.ts);return `<h2><button class="ghost" data-day="${esc(d)}" style="font-size:15px;color:var(--ink)">${esc(rel(d))}</button><span class="n amt">${esc(money(sum(ys)))}</span></h2><ul>${ys.map(x=>moneyRow(x,list)).join('')}</ul>`}).join(''):`<div class="empty" style="margin-top:14px">${emptyMsg}</div>`}
+function netBox(){const e=sum(S.exp.filter(x=>x.date.startsWith(month))),i=sum(S.inc.filter(x=>x.date.startsWith(month))),n=i-e;
+  return `<div class="box"><div class="lab">الصافي (دخل − مصاريف)</div><div class="big amt ${n>=0?'plus':'minus'}">${n<0?'−':''}${esc(money(Math.abs(n)))}</div></div>`}
 function vExp(){
-  const m=S.exp.filter(x=>x.date.startsWith(month));
-  const tot=m.reduce((a,x)=>a+x.amt,0);
-  const days=[...new Set(m.map(x=>x.date))].sort().reverse();
-  const byCat=CATS.map(([c,col])=>[c,col,m.filter(x=>x.cat===c).reduce((a,x)=>a+x.amt,0)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
-  const max=byCat.length?byCat[0][2]:1;
-  const mName=pd(month+'-01').toLocaleDateString(L,{month:'long',year:'numeric'});
-  const isNow=month===TODAY.slice(0,7);
-  const todayTot=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
+  const m=S.exp.filter(x=>x.date.startsWith(month)),tot=sum(m);
+  const isNow=month===TODAY.slice(0,7),todayTot=sum(S.exp.filter(x=>x.date===TODAY));
   const b=+S.budget||0,pct=b?Math.min(100,tot/b*100):0;
   return `${exNote()}<form class="form" id="fExp"><input id="xAmt" inputmode="decimal" placeholder="المبلغ" required aria-label="المبلغ">
   <input class="grow" id="xNote" placeholder="اتصرف على إيه؟"><select id="xCat" aria-label="البند">${CATS.map(c=>`<option>${c[0]}</option>`).join('')}</select>
   <input type="date" id="xDate" value="${TODAY}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
-  <div class="month"><button class="ghost" data-mon="-1" aria-label="الشهر اللي فات">→</button><b>${esc(mName)}</b><button class="ghost" data-mon="1" aria-label="الشهر الجاي" ${isNow?'disabled':''}>←</button></div>
-  <div class="sum"><div class="box"><div class="lab">إجمالي الشهر</div><div class="big amt">${esc(money(tot))}</div>
+  ${monthNav()}
+  <div class="sum"><div class="box"><div class="lab">مصاريف الشهر</div><div class="big amt">${esc(money(tot))}</div>
   ${b?`<div class="meter${tot>b?' over':''}"><i style="width:${pct}%"></i></div><div class="lab">${tot>b?'عديت الميزانية بـ '+esc(money(tot-b)):'فاضل '+esc(money(b-tot))+' من '+esc(money(b))}</div>`:''}</div>
   ${isNow?`<div class="box"><div class="lab">النهارده</div><div class="big amt">${esc(money(todayTot))}</div></div>`:''}
+  ${netBox()}
   <div class="box"><label class="lab" for="xBud">ميزانية الشهر (اختياري)</label><input id="xBud" inputmode="decimal" value="${b||''}" placeholder="مثلاً 3000" style="margin-top:6px"></div></div>
-  ${byCat.length?`<div class="box"><div class="lab" style="margin-bottom:8px">صرفت على إيه الشهر ده</div><div class="bars">${byCat.map(([c,col,v])=>`<div class="bar"><span>${esc(c)}</span><div class="tr"><i style="width:${v/max*100}%;background:${col}"></i></div><span class="amt">${esc(money(v))}</span></div>`).join('')}</div></div>`:''}
-  ${days.length?days.map(d=>{const xs=m.filter(x=>x.date===d).sort((a,b)=>b.ts-a.ts);return `<h2>${esc(rel(d))}<span class="n amt">${esc(money(xs.reduce((a,x)=>a+x.amt,0)))}</span></h2><ul>${xs.map(x=>`<li class="it"><span style="width:12px;height:12px;border-radius:4px;background:${catColor(x.cat)};margin-top:9px;flex:none"></span>
-  <div style="flex:1"><div class="txt">${esc(x.note||x.cat)}</div><div class="meta"><span class="chip">${esc(x.cat)}</span></div></div><span class="amt" style="padding-top:3px">${esc(money(x.amt))}</span>
-  <button class="x" data-del="exp" data-id="${esc(x.id)}" aria-label="مسح">×</button></li>`).join('')}</ul>`}).join(''):`<div class="empty" style="margin-top:14px">مفيش مصاريف متسجلة في الشهر ده</div>`}`;
+  ${m.length?`<div class="box"><div class="lab" style="margin-bottom:8px">صرفت على إيه الشهر ده</div>${bars(m,CATS)}</div>`:''}
+  ${byDays(m,'exp','مفيش مصاريف متسجلة في الشهر ده')}`;
 }
-function render(){header();$('#app').innerHTML=view==='ideas'?vIdeas():view==='tasks'?vTasks():vExp()}
+function vInc(){
+  const m=S.inc.filter(x=>x.date.startsWith(month)),tot=sum(m);
+  return `${exNote()}<form class="form" id="fInc"><input id="nAmt" inputmode="decimal" placeholder="المبلغ" required aria-label="المبلغ">
+  <input class="grow" id="nNote" placeholder="جالك منين؟ مثلاً: مونتاج فيديو لعميل"><select id="nCat" aria-label="البند">${INCS.map(c=>`<option>${c[0]}</option>`).join('')}</select>
+  <input type="date" id="nDate" value="${TODAY}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
+  ${monthNav()}
+  <div class="sum"><div class="box"><div class="lab">دخل الشهر</div><div class="big amt plus">${esc(money(tot))}</div><div class="lab">${m.length} ${m.length===1?'مرة':'مرات'}</div></div>
+  <div class="box"><div class="lab">مصاريف الشهر</div><div class="big amt">${esc(money(sum(S.exp.filter(x=>x.date.startsWith(month)))))}</div></div>
+  ${netBox()}</div>
+  ${m.length?`<div class="box"><div class="lab" style="margin-bottom:8px">الدخل جه منين الشهر ده</div>${bars(m,INCS)}</div>`:''}
+  ${byDays(m,'inc','مفيش دخل متسجل في الشهر ده')}`;
+}
+const DOT={tasks:'#766aff',ideas:'#ffd23f',exp:'#ff6b81',inc:'#4fd197'};
+function dayItems(d){return{
+  tasks:S.tasks.filter(t=>t.due===d||(t.done&&t.doneAt&&dayOfTs(t.doneAt)===d)),
+  ideas:S.ideas.filter(i=>dayOfTs(i.ts)===d),
+  exp:S.exp.filter(x=>x.date===d),inc:S.inc.filter(x=>x.date===d)}}
+function vDays(){
+  const [y,mo]=calM.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),off=(first.getDay()+1)%7;
+  const flags={};const mark=(d,k)=>{if(d&&d.startsWith(calM))(flags[d]=flags[d]||new Set()).add(k)};
+  S.tasks.forEach(t=>{mark(t.due,'tasks');if(t.done&&t.doneAt)mark(dayOfTs(t.doneAt),'tasks')});S.ideas.forEach(i=>mark(dayOfTs(i.ts),'ideas'));S.exp.forEach(x=>mark(x.date,'exp'));S.inc.forEach(x=>mark(x.date,'inc'));
+  const cells=[];for(let i=0;i<off;i++)cells.push('<span class="cd out"></span>');
+  for(let n=1;n<=days;n++){const d=calM+'-'+String(n).padStart(2,'0'),f=flags[d];
+    cells.push(`<button class="cd${d===TODAY?' today':''}${d===SEL?' sel':''}${d>TODAY?' fut':''}" data-day="${d}" aria-label="${esc(pd(d).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'}))}"><span>${n}</span><span class="dots">${f?['tasks','ideas','exp','inc'].filter(k=>f.has(k)).map(k=>`<i style="background:${DOT[k]}"></i>`).join(''):''}</span></button>`)}
+  const it=dayItems(SEL),e=sum(it.exp),inc=sum(it.inc),doneN=it.tasks.filter(t=>t.done).length;
+  const mName=first.toLocaleDateString(L,{month:'long',year:'numeric'});
+  const title=pd(SEL).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const any=it.tasks.length+it.ideas.length+it.exp.length+it.inc.length;
+  return `<div class="cal"><div class="calh"><button class="ghost" data-cal="-1" aria-label="الشهر اللي فات">→</button><b>${esc(mName)}</b><button class="ghost" data-cal="1" aria-label="الشهر الجاي">←</button></div>
+  <div class="cg">${['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells.join('')}</div>
+  <div class="legend"><span><i style="background:${DOT.tasks}"></i>مهام</span><span><i style="background:${DOT.ideas}"></i>أفكار</span><span><i style="background:${DOT.exp}"></i>مصاريف</span><span><i style="background:${DOT.inc}"></i>دخل</span></div></div>
+  <div class="dayhead"><h2>${esc(title)}</h2><button class="ghost" data-step="1" aria-label="اليوم اللي قبله">→</button><input type="date" id="pickDay" value="${SEL}" aria-label="اختار يوم"><button class="ghost" data-step="-1" aria-label="اليوم اللي بعده">←</button>${SEL!==TODAY?'<button class="ghost" data-day="'+TODAY+'">النهارده</button>':''}</div>
+  ${any?`<div class="chips"><span>مهام <b>${doneN}/${it.tasks.length}</b> خلصت</span><span>أفكار <b>${it.ideas.length}</b></span><span>صرفت <b class="amt">${esc(money(e))}</b></span><span>دخل <b class="amt plus">${esc(money(inc))}</b></span></div>
+  ${it.tasks.length?`<h2>المهام<span class="n">${it.tasks.length}</span></h2><ul>${it.tasks.map(taskLi).join('')}</ul>`:''}
+  ${it.ideas.length?`<h2>الأفكار<span class="n">${it.ideas.length}</span></h2><div class="grid">${it.ideas.map(ideaCard).join('')}</div>`:''}
+  ${it.exp.length?`<h2>المصاريف<span class="n amt">${esc(money(e))}</span></h2><ul>${it.exp.map(x=>moneyRow(x,'exp')).join('')}</ul>`:''}
+  ${it.inc.length?`<h2>الدخل<span class="n amt">${esc(money(inc))}</span></h2><ul>${it.inc.map(x=>moneyRow(x,'inc')).join('')}</ul>`:''}`
+  :`<div class="empty">مفيش حاجة متسجلة ${SEL===TODAY?'النهارده':'اليوم ده'}</div>`}`;
+}
+function render(){header();$('#app').innerHTML=({ideas:vIdeas,tasks:vTasks,exp:vExp,inc:vInc,days:vDays}[view]||vTasks)()}
 
-function go(v){view=v;try{localStorage.setItem('nody-agenda-tab',v)}catch(e){}if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render()}
+function go(v){view=v;try{localStorage.setItem(APP+'-tab',v)}catch(e){}if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.v));
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['ideas','tasks','exp'].includes(h)&&h!==view)go(h)});
+$('#dNum').onclick=$('.dt').onclick=()=>{SEL=TODAY;calM=TODAY.slice(0,7);go('days')};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h)});
 
 const app=$('#app');
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
-  if(f==='fIdea'){const t=$('#iText').value.trim();if(!t)return;S.ideas.push({id:uid(),text:t,tag:$('#iTag').value,star:false,ts:Date.now()});$('#iText').value=''}
-  if(f==='fTask'){const t=$('#kText').value.trim();if(!t)return;S.tasks.push({id:uid(),text:t,due:$('#kDue').value,pri:$('#kPri').value,done:false,ts:Date.now()});$('#kText').value=''}
+  if(f==='fIdea'){const t=$('#iText').value.trim();if(!t)return;S.ideas.push({id:uid(),text:t,tag:$('#iTag').value,star:false,ts:now(),u:now()});$('#iText').value=''}
+  if(f==='fTask'){const t=$('#kText').value.trim();if(!t)return;S.tasks.push({id:uid(),text:t,due:$('#kDue').value,pri:$('#kPri').value,done:false,ts:now(),u:now()});$('#kText').value=''}
   if(f==='fExp'){const a=parseFloat($('#xAmt').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));if(!(a>0)){$('#xAmt').focus();return}
-    const date=$('#xDate').value||TODAY;S.exp.push({id:uid(),amt:a,note:$('#xNote').value.trim(),cat:$('#xCat').value,date,ts:Date.now()});month=date.slice(0,7);$('#xAmt').value='';$('#xNote').value=''}
+    const date=$('#xDate').value||TODAY;S.exp.push({id:uid(),amt:a,note:$('#xNote').value.trim(),cat:$('#xCat').value,date,ts:now(),u:now()});month=date.slice(0,7);$('#xAmt').value='';$('#xNote').value=''}
+  if(f==='fInc'){const a=parseFloat($('#nAmt').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));if(!(a>0)){$('#nAmt').focus();return}
+    const date=$('#nDate').value||TODAY;S.inc.push({id:uid(),amt:a,note:$('#nNote').value.trim(),cat:$('#nCat').value,date,ts:now(),u:now()});month=date.slice(0,7);$('#nAmt').value='';$('#nNote').value=''}
   save();render();const first=app.querySelector('textarea,input');if(first)first.focus()});
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.del){const it=S[d.del].find(x=>x.id===d.id);del(d.del,d.id,(it.text||it.note||it.cat||'').slice(0,30))}
-  else if(d.chk){const it=S.tasks.find(x=>x.id===d.chk);it.done=!it.done;it.doneAt=it.done?Date.now():0;save();render()}
-  else if(d.star){const it=S.ideas.find(x=>x.id===d.star);it.star=!it.star;save();render()}
+  else if(d.chk){const it=S.tasks.find(x=>x.id===d.chk);it.done=!it.done;it.doneAt=it.done?now():0;it.u=now();save();render()}
+  else if(d.star){const it=S.ideas.find(x=>x.id===d.star);it.star=!it.star;it.u=now();save();render()}
   else if('tag' in d){ideaTag=d.tag;render()}
+  else if(d.day){SEL=d.day;calM=SEL.slice(0,7);if(view!=='days')go('days');else render()}
+  else if(d.cal){const [y,mo]=calM.split('-').map(Number);calM=iso(new Date(y,mo-1+ +d.cal,1)).slice(0,7);render()}
+  else if(d.step){SEL=addDays(SEL,-d.step);calM=SEL.slice(0,7);render()}
   else if(d.mon){const [y,mo]=month.split('-').map(Number);const n=new Date(y,mo-1+ +d.mon,1);const s=iso(n).slice(0,7);if(s<=TODAY.slice(0,7)){month=s;render()}}
-  else if(d.act==='clearEx'){const keep={ideas:S.ideas,tasks:S.tasks,exp:S.exp};const old=JSON.parse(JSON.stringify(keep));['ideas','tasks','exp'].forEach(k=>S[k]=S[k].filter(x=>!x.ex));save();render();toast('اتمسحت الأمثلة',()=>{S.ideas=old.ideas;S.tasks=old.tasks;S.exp=old.exp})}
+  else if(d.act==='clearEx'){const keep={ideas:S.ideas,tasks:S.tasks,exp:S.exp};const old=JSON.parse(JSON.stringify({...keep,inc:S.inc}));LISTS.forEach(k=>{S[k].forEach(x=>{if(x.ex)S.del[x.id]=now()});S[k]=S[k].filter(x=>!x.ex)});save();render();toast('اتمسحت الأمثلة',()=>{S.ideas=old.ideas;S.tasks=old.tasks;S.exp=old.exp;S.inc=old.inc;const t=now();[...S.ideas,...S.tasks,...S.exp,...S.inc].forEach(x=>{if(x.ex){delete S.del[x.id];x.u=t}})})}
 });
 app.addEventListener('input',e=>{if(e.target.id==='iQ'){ideaQ=e.target.value;const p=e.target.selectionStart;render();const q=$('#iQ');q.focus();q.setSelectionRange(p,p)}});
-app.addEventListener('change',e=>{if(e.target.id==='xBud'){S.budget=parseFloat(e.target.value)||0;save();render()}});
+app.addEventListener('change',e=>{if(e.target.id==='pickDay'&&e.target.value){SEL=e.target.value;calM=SEL.slice(0,7);render();return}if(e.target.id==='xBud'){S.budget=parseFloat(e.target.value)||0;S.budgetU=now();save();render()}});
 app.addEventListener('focusout',e=>{const el=e.target;if(!el.dataset||!el.dataset.edit)return;const it=S[el.dataset.edit].find(x=>x.id===el.dataset.id);const v=el.textContent.trim();
-  if(it&&v&&v!==it.text){it.text=v;delete it.ex;save()}else if(it&&!v)el.textContent=it.text});
+  if(it&&v&&v!==it.text){it.text=v;delete it.ex;it.u=now();save()}else if(it&&!v)el.textContent=it.text});
 app.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.edit&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.blur()}});
 
 go(view);
 st('');
+// ---- GitHub Gist sync ----
+const TK=APP+'-sync-token',GK=APP+'-sync-gist',FN=APP+'-data.json';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+var tok=lsGet(TK),gist=lsGet(GK),syncing=false,again=false,qT=null,needRender=false,lastOk=0;
+const api=(p,o={})=>fetch('https://api.github.com'+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok)throw r.status;return r.status===204?null:r.json()});
+function setSync(t,on){const s=$('#syncTxt');s.textContent=t;s.classList.toggle('on',!!on)}
+function busyInApp(){const a=document.activeElement;return a&&app.contains(a)&&((/INPUT|TEXTAREA/.test(a.tagName)&&a.value.trim())||a.isContentEditable)}
+function safeRender(){if(busyInApp())needRender=true;else render()}
+app.addEventListener('focusout',()=>{if(needRender)setTimeout(()=>{if(!busyInApp()){needRender=false;render()}},50)});
+function queueSync(){if(!tok)return;clearTimeout(qT);qT=setTimeout(sync,1200);setSync('بيزامن…')}
+async function findGist(){
+  for(let p=1;p<=5;p++){const gs=await api('/gists?per_page=100&page='+p);const g=gs.find(g=>g.files&&g.files[FN]);if(g)return g.id;if(gs.length<100)break}
+  const c=await api('/gists',{method:'POST',body:JSON.stringify({description:APP+' data (auto sync) - do not delete',public:false,files:{[FN]:{content:JSON.stringify(S)}}})});return c.id}
+async function sync(){
+  if(!tok)return;if(syncing){again=true;return}syncing=true;setSync('بيزامن…');
+  try{
+    if(!gist){gist=await findGist();lsSet(GK,gist)}
+    const g=await api('/gists/'+gist);const f=g.files&&g.files[FN];let remote=null;
+    if(f){const txt=f.truncated?await fetch(f.raw_url,{cache:'no-store'}).then(r=>r.text()):f.content;try{remote=JSON.parse(txt)}catch(e){}}
+    const m=remote?merge(S,remote):S;
+    if(canon(m)!==canon(S)){S=m;persist();safeRender()}
+    if(!remote||canon(m)!==canon(remote))await api('/gists/'+gist,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:JSON.stringify(m)}}})});
+    lastOk=now();setSync('متزامن مع أجهزتك · '+new Date().toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'}),true);$('#syncErr').textContent='';
+  }catch(e){
+    if(e===401){setSync('الربط وقف، التوكن مش شغال');$('#syncErr').textContent='التوكن ده مش شغال أو اتلغى. اعمل واحد جديد وحطه تاني.';tok=null;lsSet(TK,null);paintSync()}
+    else if(e===404&&gist){gist=null;lsSet(GK,null);again=true}
+    else setSync(navigator.onLine===false?'مفيش نت، هيزامن لما يرجع':'المزامنة اتعطلت، هتحاول تاني');
+  }
+  syncing=false;if(again){again=false;setTimeout(sync,300)}}
+function paintSync(){
+  const on=!!tok;$('#syncSteps').hidden=on;$('#fSync').hidden=on;$('#bUnsync').hidden=!on;$('#bNow').hidden=!on;
+  $('#bSync').textContent=on?'الربط':'ربط الأجهزة';
+  $('#syncState').textContent=on?'الجهاز ده مربوط. أي حاجة تكتبها بتتحفظ في Gist خاص على حسابك وبتظهر على باقي أجهزتك.':'أي حاجة تكتبها هتتحفظ في Gist خاص على حسابك في GitHub، وكل جهاز مربوط هيشوفها.';
+  if(!on)setSync('بياناتك محفوظة على الجهاز ده بس.')}
+$('#bSync').onclick=()=>{const b=$('#syncBox');b.hidden=!b.hidden;$('#bSync').setAttribute('aria-expanded',!b.hidden);if(!b.hidden){b.scrollIntoView({behavior:'smooth',block:'nearest'});if(!tok)$('#tok').focus()}};
+$('#fSync').onsubmit=async e=>{e.preventDefault();const v=$('#tok').value.trim();if(!v){$('#tok').focus();return}
+  $('#syncErr').textContent='';const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='بيتأكد…';
+  const prev=tok;tok=v;
+  try{await api('/user');lsSet(TK,v);$('#tok').value='';paintSync();await sync();if(lastOk)toast('اتربط الجهاز ده واتزامنت بياناتك',null)}
+  catch(err){tok=prev;$('#syncErr').textContent=err===401?'الكود ده مش صح. اتأكد إنك نسخته كله.':'مش قادر أوصل لـ GitHub دلوقتي، جرّب تاني.'}
+  btn.disabled=false;btn.textContent='اربط'};
+$('#bNow').onclick=()=>sync();
+$('#bUnsync').onclick=()=>{tok=null;gist=null;lsSet(TK,null);lsSet(GK,null);paintSync();toast('اتفك الربط على الجهاز ده. بياناتك لسه موجودة هنا وعلى GitHub.',null)};
+paintSync();
+if(tok){sync()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+addEventListener('online',()=>sync());
+setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);
 }
 </script>
 </body>

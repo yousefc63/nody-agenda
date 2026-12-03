@@ -116,6 +116,20 @@ button.day{background:none;border:0;padding:0;cursor:pointer}
 .popc{width:min(440px,100%);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 20px 60px #000a}
 .calfoot{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 .dayline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #766aff55;background:#766aff14;border-radius:18px;padding:10px 14px;margin-bottom:16px;font-size:14px;color:#d6d2ff}.dayline b{color:#fff;font-weight:500}
+.pray{max-width:860px;margin:16px auto 0;padding:0 max(4vw,14px)}
+.pw{border:1px solid var(--line);background:var(--paper);border-radius:22px;padding:12px 14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:10px}.ph b{color:var(--ink);font-weight:500;font-size:15px}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pc{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center}.pc>span{font-size:14px;color:var(--ink)}
+.pb{min-height:38px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--mute);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;transition:background .15s,border-color .15s}
+.pb:disabled{opacity:.35;cursor:default}
+.bx{width:15px;height:15px;flex:none;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.pb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pb.m[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#06130c}
+.pb[aria-pressed=true] .bx{background:currentColor}
+.pb[aria-pressed=true] .bx::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pb.m[aria-pressed=true] .bx::after{border-color:#fff}
+@media(max-width:420px){.pb{font-size:11px;gap:3px}.bx{width:13px;height:13px}.pb[aria-pressed=true] .bx::after{left:3px;top:0}}
 .status{position:fixed;bottom:10px;inset-inline-start:12px;font-size:12px;color:#6d6e7c}
 @media(prefers-reduced-motion:reduce){.toast,.tab,.btn{transition:none}}
 @media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:14px;padding-inline:10px!important;min-height:42px}.tw{gap:4px;padding-inline:8px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
@@ -143,6 +157,7 @@ button.day,.day{background:linear-gradient(135deg,#ff55ea,#8800e8);-webkit-backg
     <div class="dnav"><button class="ghost" id="dPrev" aria-label="اليوم اللي قبله">→</button><button class="ghost calbtn" id="dCal" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>النتيجة</button><button class="ghost" id="dNext" aria-label="اليوم اللي بعده">←</button><button class="ghost" id="dToday" hidden>رجوع للنهارده</button></div></div>
   <div class="stats" id="stats"></div>
 </div></header>
+<section class="pray" id="pray" aria-label="الصلاة"></section>
 <div class="pop" id="calPop" hidden><div class="popc" role="dialog" aria-modal="true" aria-label="النتيجة"><div id="calBody"></div></div></div>
 <nav class="tabs"><div class="tw" role="tablist">
   <button class="tab" role="tab" id="t-ideas" data-v="ideas">أفكار<small id="c-ideas"></small></button>
@@ -195,6 +210,7 @@ let local=null;try{local=JSON.parse(localStorage.getItem(APP+'-state')||'null')}
 if(local&&Array.isArray(local.tasks))S=local;
 if(!S.del)S.del={};
 if(!Array.isArray(S.inc))S.inc=[];
+if(!S.pray||typeof S.pray!=='object')S.pray={};
 
 let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem(APP+'-tab')||'tasks'}catch(e){return 'tasks'}})();
 let ideaTag='',ideaQ='',month=TODAY.slice(0,7),undo=null,SEL=TODAY,calM=TODAY.slice(0,7);
@@ -208,9 +224,10 @@ function merge(a,b){
   const del={...(a.del||{})};for(const [k,v] of Object.entries(b.del||{}))if(!(del[k]>=v))del[k]=v;
   const out={v:1,savedAt:Math.max(a.savedAt||0,b.savedAt||0),del};
   for(const L of LISTS){const m=new Map();for(const x of [...(a[L]||[]),...(b[L]||[])]){const o=m.get(x.id);if(!o||U(x)>U(o))m.set(x.id,x)}out[L]=[...m.values()].filter(x=>!(del[x.id]>=U(x)))}
+  const pr={...(a.pray||{})};for(const [k,v] of Object.entries(b.pray||{}))if(!pr[k]||(v.u||0)>(pr[k].u||0))pr[k]=v;out.pray=pr;
   const ab=a.budgetU||0,bb=b.budgetU||0;out.budget=bb>ab?b.budget:(a.budget||0);out.budgetU=Math.max(ab,bb);
   return out}
-const canon=x=>JSON.stringify({b:x.budget||0,d:Object.keys(x.del||{}).sort().map(k=>[k,x.del[k]]),l:LISTS.map(L=>[...(x[L]||[])].sort((p,q)=>p.id<q.id?-1:1))});
+const canon=x=>JSON.stringify({p:Object.keys(x.pray||{}).sort().map(k=>[k,!!x.pray[k].p,!!x.pray[k].m]),b:x.budget||0,d:Object.keys(x.del||{}).sort().map(k=>[k,x.del[k]]),l:LISTS.map(L=>[...(x[L]||[])].sort((p,q)=>p.id<q.id?-1:1))});
 function backup(){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=APP+'-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#bExp').onclick=backup;
 $('#bImp').onclick=()=>$('#fImp').click();
@@ -322,11 +339,19 @@ function calHTML(){
 function openCal(){calM=SEL.slice(0,7);$('#calBody').innerHTML=calHTML();$('#calPop').hidden=false;const s=$('#calBody .cd.sel')||$('#calBody .cd');if(s)s.focus()}
 function closeCal(){$('#calPop').hidden=true}
 function setDay(d){SEL=d;calM=d.slice(0,7);month=d.slice(0,7);closeCal();if(view==='ideas')go('tasks');else render();window.scrollTo({top:0,behavior:'smooth'})}
-function render(){header();$('#app').innerHTML=({ideas:vIdeas,tasks:vTasks,exp:vExp,inc:vInc}[view]||vTasks)()}
+const MOSQUE=false;
+const PR=[['fajr','الفجر'],['dhuhr','الضهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشا']];
+const prayGet=(d,k)=>(S.pray||{})[d+'|'+k]||{};
+function renderPray(){const fut=SEL>TODAY,done=PR.filter(([k])=>prayGet(SEL,k).p).length,mos=PR.filter(([k])=>prayGet(SEL,k).m).length;
+  $('#pray').innerHTML=`<div class="pw"><div class="ph"><b>الصلاة ${esc(dayLabel())}</b><span>${fut?'لسه اليوم ده مجاش':`صليت ${done} من 5${MOSQUE?' · في المسجد '+mos:''}`}</span></div><div class="pg">${PR.map(([k,n])=>{const v=prayGet(SEL,k);return `<div class="pc"><span>${n}</span><button class="pb" data-pr="${k}" data-f="p" aria-pressed="${!!v.p}" aria-label="صليت ${n}" ${fut?'disabled':''}><i class="bx"></i>صليت</button>${MOSQUE?`<button class="pb m" data-pr="${k}" data-f="m" aria-pressed="${!!v.m}" aria-label="${n} في المسجد" ${fut?'disabled':''}><i class="bx"></i>مسجد</button>`:''}</div>`}).join('')}</div></div>`}
+function render(){header();renderPray();$('#app').innerHTML=({ideas:vIdeas,tasks:vTasks,exp:vExp,inc:vInc}[view]||vTasks)()}
 
 function go(v){view=v;try{localStorage.setItem(APP+'-tab',v)}catch(e){}if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#dNum').onclick=$('#dCal').onclick=openCal;
+$('#pray').addEventListener('click',e=>{const t=e.target.closest('button[data-pr]');if(!t||t.disabled)return;const k=t.dataset.pr,key=SEL+'|'+k,v={...prayGet(SEL,k)};
+  if(t.dataset.f==='p'){v.p=!v.p;if(!v.p)v.m=false}else{v.m=!v.m;if(v.m)v.p=true}
+  v.u=now();S.pray[key]=v;save();renderPray()});
 $('#dPrev').onclick=()=>setDay(addDays(SEL,-1));$('#dNext').onclick=()=>setDay(addDays(SEL,1));$('#dToday').onclick=()=>setDay(TODAY);
 $('#calPop').addEventListener('click',e=>{if(e.target===e.currentTarget)return closeCal();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.day)setDay(d.day);else if(d.close)closeCal();else if(d.cal){const [y,mo]=calM.split('-').map(Number);calM=iso(new Date(y,mo-1+ +d.cal,1)).slice(0,7);$('#calBody').innerHTML=calHTML()}});

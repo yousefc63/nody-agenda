@@ -98,20 +98,24 @@ details summary{cursor:pointer;color:var(--mute);padding:12px 0;font-weight:500}
 .sync h3{margin:0 0 6px;font-size:17px;font-weight:600}.sync ol{margin:10px 0 14px;padding-inline-start:20px;font-size:14px;color:var(--mute)}.sync li{margin:4px 0}.sync a{color:#c9c3ff}
 .sync form{display:flex;gap:8px;flex-wrap:wrap}.sync form input{flex:1 1 220px;direction:ltr}.err{color:var(--red);font-size:13px;margin:8px 0 0;min-height:1em}.srow{display:flex;gap:8px;flex-wrap:wrap}
 #syncTxt.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-end:7px}
-.cal{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;margin-bottom:18px}
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.calh b{flex:1;text-align:center;font-weight:500}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cg .wd{font-size:12px;color:var(--mute);padding:4px 0}
 .cd{border:1px solid transparent;background:none;border-radius:14px;min-height:50px;padding:6px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:15px}
-.cd:hover{border-color:var(--line)}.cd.out{visibility:hidden}.cd.fut{color:#55566a}
+.cd:hover{border-color:var(--line)}.cd.out{visibility:hidden}
+button.chip{background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer}button.chip:hover{border-color:var(--blue);color:#fff}
 .cd.today{border-color:#766aff80}.cd.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
 .dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
-.dayhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.dayhead h2{margin:0;flex:1 1 200px;font-size:20px}
-.dayhead input{width:auto;min-height:40px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mute);white-space:nowrap}.chips b{color:var(--ink);font-weight:500}
 .plus{color:var(--ok)}.minus{color:var(--red)}
-.dt,.day{cursor:pointer}
+button.day{background:none;border:0;padding:0;cursor:pointer}
+.dnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.dnav .ghost{min-height:38px;color:var(--ink)}
+.calbtn{display:inline-flex;align-items:center;gap:7px}
+#dToday{background:var(--blue);border-color:var(--blue);color:#fff}
+.pop{position:fixed;inset:0;z-index:30;background:#05060bcc;display:grid;place-items:center;padding:16px}
+.popc{width:min(440px,100%);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 20px 60px #000a}
+.calfoot{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.dayline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #766aff55;background:#766aff14;border-radius:18px;padding:10px 14px;margin-bottom:16px;font-size:14px;color:#d6d2ff}.dayline b{color:#fff;font-weight:500}
 .status{position:fixed;bottom:10px;inset-inline-start:12px;font-size:12px;color:#6d6e7c}
 @media(prefers-reduced-motion:reduce){.toast,.tab,.btn{transition:none}}
 @media(max-width:600px){.stats{margin-inline-start:0;width:100%}.stat{flex:1;min-width:0}.tab{font-size:14px;padding-inline:10px!important;min-height:42px}.tw{gap:4px;padding-inline:8px}.tab small{display:none}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
@@ -119,16 +123,17 @@ details summary{cursor:pointer;color:var(--mute);padding:12px 0;font-weight:500}
 </head>
 <body>
 <header class="cover"><div class="cw">
-  <div class="day" id="dNum">1</div>
-  <div class="dt"><h1 id="dName">Nody agenda</h1><p id="dSub"></p></div>
+  <button class="day" id="dNum" aria-label="افتح النتيجة">1</button>
+  <div class="dt"><h1 id="dName">Nody agenda</h1><p id="dSub"></p>
+    <div class="dnav"><button class="ghost" id="dPrev" aria-label="اليوم اللي قبله">→</button><button class="ghost calbtn" id="dCal" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>النتيجة</button><button class="ghost" id="dNext" aria-label="اليوم اللي بعده">←</button><button class="ghost" id="dToday" hidden>رجوع للنهارده</button></div></div>
   <div class="stats" id="stats"></div>
 </div></header>
+<div class="pop" id="calPop" hidden><div class="popc" role="dialog" aria-modal="true" aria-label="النتيجة"><div id="calBody"></div></div></div>
 <nav class="tabs"><div class="tw" role="tablist">
   <button class="tab" role="tab" id="t-ideas" data-v="ideas">أفكار<small id="c-ideas"></small></button>
   <button class="tab" role="tab" id="t-tasks" data-v="tasks">مهام<small id="c-tasks"></small></button>
   <button class="tab" role="tab" id="t-exp" data-v="exp">مصاريف<small id="c-exp"></small></button>
   <button class="tab" role="tab" id="t-inc" data-v="inc">دخل<small id="c-inc"></small></button>
-  <button class="tab" role="tab" id="t-days" data-v="days">يوم بيوم</button>
 </div></nav>
 <main id="app"></main>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">تراجع</button></div>
@@ -159,7 +164,7 @@ const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
 const rel=s=>!s?'':s===TODAY?'النهارده':s===addDays(TODAY,1)?'بكره':s===addDays(TODAY,-1)?'امبارح':pd(s).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
 const money=n=>(Math.round(n*100)/100).toLocaleString('en')+' ج.م';
 const APP='nody-agenda';
-const VIEWS=['ideas','tasks','exp','inc','days'];
+const VIEWS=['ideas','tasks','exp','inc'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TAGS=['شغل','مشاريع','محتوى','شخصي','تانية'];
 const CATS=[['أكل وشرب','#ff9f6b'],['مواصلات','#5ccfe0'],['شغل ومعدات','#766aff'],['فواتير واشتراكات','#c08bff'],['بيت','#4fd197'],['خروج','#ff6fa5'],['تانية','#999aa7']];
@@ -199,14 +204,17 @@ function toast(msg,fn){undo=fn;$('#tUndo').hidden=!fn;$('#tMsg').textContent=msg
 $('#tUndo').onclick=()=>{if(undo){undo();undo=null;save();render()}$('#toast').classList.remove('on')};
 function del(list,id,label){const i=S[list].findIndex(x=>x.id===id);if(i<0)return;const [it]=S[list].splice(i,1);S.del[id]=now();save();render();toast('اتمسح: '+label,()=>{delete S.del[id];it.u=now();S[list].splice(Math.min(i,S[list].length),0,it)})}
 
+const dayLabel=()=>SEL===TODAY?'النهارده':SEL===addDays(TODAY,1)?'بكره':SEL===addDays(TODAY,-1)?'امبارح':pd(SEL).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'});
 function header(){
-  const d=new Date();
+  const d=pd(SEL),isT=SEL===TODAY;
   $('#dNum').textContent=d.getDate();
   $('#dName').textContent=d.toLocaleDateString(L,{weekday:'long'});
-  $('#dSub').textContent=d.toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
-  const left=S.tasks.filter(t=>!t.done&&t.due&&t.due<=TODAY).length;
-  const spent=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
-  $('#stats').innerHTML=`<div class="stat"><b>${left}</b><span>مهام للنهارده</span></div><div class="stat"><b>${esc(money(spent))}</b><span>صرفت النهارده</span></div><div class="stat"><b>${S.ideas.length}</b><span>فكرة متسجلة</span></div>`;
+  const r=SEL===addDays(TODAY,1)?' · بكره':SEL===addDays(TODAY,-1)?' · امبارح':'';
+  $('#dSub').textContent=d.toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})+r;
+  $('#dToday').hidden=isT;
+  const left=isT?S.tasks.filter(t=>!t.done&&t.due&&t.due<=TODAY).length:S.tasks.filter(t=>!t.done&&t.due===SEL).length;
+  const spent=sum(S.exp.filter(x=>x.date===SEL)),got=sum(S.inc.filter(x=>x.date===SEL));
+  $('#stats').innerHTML=`<div class="stat"><b>${left}</b><span>${isT?'مهام للنهارده':'مهام اليوم ده'}</span></div><div class="stat"><b>${esc(money(spent))}</b><span>${isT?'صرفت النهارده':'مصاريف اليوم ده'}</span></div><div class="stat"><b>${esc(money(got))}</b><span>${isT?'دخل النهارده':'دخل اليوم ده'}</span></div>`;
   $('#c-ideas').textContent=S.ideas.length||'';$('#c-tasks').textContent=S.tasks.filter(t=>!t.done).length||'';$('#c-exp').textContent='';$('#c-inc').textContent='';
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view))
 }
@@ -224,15 +232,18 @@ function vIdeas(){
 }
 function taskLi(t){return `<li class="it${t.done?' done':''}"><button class="chk" data-chk="${esc(t.id)}" aria-label="${t.done?'رجّعها':'خلصت'}"></button>
   <div style="flex:1"><div class="txt" contenteditable="plaintext-only" data-edit="tasks" data-id="${esc(t.id)}">${esc(t.text)}</div>
-  <div class="meta">${t.pri==='hot'?'<span class="chip hot">مهم</span>':''}${t.due?`<span class="chip">${esc(rel(t.due))}</span>`:''}</div></div>
+  <div class="meta">${t.pri==='hot'?'<span class="chip hot">مهم</span>':''}${t.due?`<button class="chip" data-day="${esc(t.due)}" aria-label="افتح اليوم ده">${esc(rel(t.due))}</button>`:''}</div></div>
   <button class="x" data-del="tasks" data-id="${esc(t.id)}" aria-label="مسح">×</button></li>`}
 function vTasks(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>((b.pri==='hot')-(a.pri==='hot'))||(a.due||'9').localeCompare(b.due||'9')||a.ts-b.ts);
   const late=open.filter(t=>t.due&&t.due<TODAY),today=open.filter(t=>t.due===TODAY),next=open.filter(t=>!t.due||t.due>TODAY);
   const done=S.tasks.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
   const sec=(title,arr,cls='')=>arr.length?`<h2 class="${cls}">${title}<span class="n">${arr.length}</span></h2><ul>${arr.map(taskLi).join('')}</ul>`:'';
-  return `${exNote()}<form class="form" id="fTask"><input class="grow" id="kText" placeholder="مهمة جديدة… مثلاً: أكلم العميل" required>
-  <input type="date" id="kDue" value="${TODAY}" aria-label="الميعاد"><select id="kPri" aria-label="الأهمية"><option value="">عادي</option><option value="hot">مهم</option></select><button class="btn">ضيف</button></form>
+  const form=`<form class="form" id="fTask"><input class="grow" id="kText" placeholder="${SEL===TODAY?'مهمة جديدة… مثلاً: أكلم العميل':'مهمة جديدة لـ'+esc(dayLabel())+'…'}" required>
+  <input type="date" id="kDue" value="${SEL}" aria-label="ميعاد المهمة"><select id="kPri" aria-label="الأهمية"><option value="">عادي</option><option value="hot">مهم</option></select><button class="btn">ضيف</button></form>`;
+  if(SEL!==TODAY){const dOpen=open.filter(t=>t.due===SEL),dDone=done.filter(t=>t.due===SEL||(t.doneAt&&dayOfTs(t.doneAt)===SEL));
+    return `${form}${dOpen.length||dDone.length?sec('مهام '+esc(dayLabel()),dOpen)+sec('خلصت',dDone):`<div class="empty">مفيش مهام لـ${esc(dayLabel())}. اكتب مهمة فوق وهتتسجل على اليوم ده.</div>`}`}
+  return `${exNote()}${form}
   ${open.length?sec('متأخرة',late,'late')+sec('النهارده',today)+sec('جاية بعدين',next):`<div class="empty">${done.length?'خلصت كل مهامك 🎉':'مفيش مهام. ضيف أول مهمة فوق'}</div>`}
   ${done.length?`<details><summary>اللي خلص (${done.length})</summary><ul>${done.slice(0,40).map(taskLi).join('')}</ul></details>`:''}`;
 }
@@ -254,15 +265,15 @@ function netBox(){const e=sum(S.exp.filter(x=>x.date.startsWith(month))),i=sum(S
   return `<div class="box"><div class="lab">الصافي (دخل − مصاريف)</div><div class="big amt ${n>=0?'plus':'minus'}">${n<0?'−':''}${esc(money(Math.abs(n)))}</div></div>`}
 function vExp(){
   const m=S.exp.filter(x=>x.date.startsWith(month)),tot=sum(m);
-  const isNow=month===TODAY.slice(0,7),todayTot=sum(S.exp.filter(x=>x.date===TODAY));
+  const dayTot=sum(S.exp.filter(x=>x.date===SEL));
   const b=+S.budget||0,pct=b?Math.min(100,tot/b*100):0;
   return `${exNote()}<form class="form" id="fExp"><input id="xAmt" inputmode="decimal" placeholder="المبلغ" required aria-label="المبلغ">
   <input class="grow" id="xNote" placeholder="اتصرف على إيه؟"><select id="xCat" aria-label="البند">${CATS.map(c=>`<option>${c[0]}</option>`).join('')}</select>
-  <input type="date" id="xDate" value="${TODAY}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
+  <input type="date" id="xDate" value="${SEL}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
   ${monthNav()}
   <div class="sum"><div class="box"><div class="lab">مصاريف الشهر</div><div class="big amt">${esc(money(tot))}</div>
   ${b?`<div class="meter${tot>b?' over':''}"><i style="width:${pct}%"></i></div><div class="lab">${tot>b?'عديت الميزانية بـ '+esc(money(tot-b)):'فاضل '+esc(money(b-tot))+' من '+esc(money(b))}</div>`:''}</div>
-  ${isNow?`<div class="box"><div class="lab">النهارده</div><div class="big amt">${esc(money(todayTot))}</div></div>`:''}
+  <div class="box"><div class="lab">${esc(dayLabel())}</div><div class="big amt">${esc(money(dayTot))}</div></div>
   ${netBox()}
   <div class="box"><label class="lab" for="xBud">ميزانية الشهر (اختياري)</label><input id="xBud" inputmode="decimal" value="${b||''}" placeholder="مثلاً 3000" style="margin-top:6px"></div></div>
   ${m.length?`<div class="box"><div class="lab" style="margin-bottom:8px">صرفت على إيه الشهر ده</div>${bars(m,CATS)}</div>`:''}
@@ -272,46 +283,39 @@ function vInc(){
   const m=S.inc.filter(x=>x.date.startsWith(month)),tot=sum(m);
   return `${exNote()}<form class="form" id="fInc"><input id="nAmt" inputmode="decimal" placeholder="المبلغ" required aria-label="المبلغ">
   <input class="grow" id="nNote" placeholder="جالك منين؟ مثلاً: مونتاج فيديو لعميل"><select id="nCat" aria-label="البند">${INCS.map(c=>`<option>${c[0]}</option>`).join('')}</select>
-  <input type="date" id="nDate" value="${TODAY}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
+  <input type="date" id="nDate" value="${SEL}" aria-label="التاريخ"><button class="btn">سجّل</button></form>
   ${monthNav()}
   <div class="sum"><div class="box"><div class="lab">دخل الشهر</div><div class="big amt plus">${esc(money(tot))}</div><div class="lab">${m.length} ${m.length===1?'مرة':'مرات'}</div></div>
+  <div class="box"><div class="lab">دخل ${esc(dayLabel())}</div><div class="big amt plus">${esc(money(sum(S.inc.filter(x=>x.date===SEL))))}</div></div>
   <div class="box"><div class="lab">مصاريف الشهر</div><div class="big amt">${esc(money(sum(S.exp.filter(x=>x.date.startsWith(month)))))}</div></div>
   ${netBox()}</div>
   ${m.length?`<div class="box"><div class="lab" style="margin-bottom:8px">الدخل جه منين الشهر ده</div>${bars(m,INCS)}</div>`:''}
   ${byDays(m,'inc','مفيش دخل متسجل في الشهر ده')}`;
 }
 const DOT={tasks:'#766aff',ideas:'#ffd23f',exp:'#ff6b81',inc:'#4fd197'};
-function dayItems(d){return{
-  tasks:S.tasks.filter(t=>t.due===d||(t.done&&t.doneAt&&dayOfTs(t.doneAt)===d)),
-  ideas:S.ideas.filter(i=>dayOfTs(i.ts)===d),
-  exp:S.exp.filter(x=>x.date===d),inc:S.inc.filter(x=>x.date===d)}}
-function vDays(){
+function calHTML(){
   const [y,mo]=calM.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),off=(first.getDay()+1)%7;
   const flags={};const mark=(d,k)=>{if(d&&d.startsWith(calM))(flags[d]=flags[d]||new Set()).add(k)};
   S.tasks.forEach(t=>{mark(t.due,'tasks');if(t.done&&t.doneAt)mark(dayOfTs(t.doneAt),'tasks')});S.ideas.forEach(i=>mark(dayOfTs(i.ts),'ideas'));S.exp.forEach(x=>mark(x.date,'exp'));S.inc.forEach(x=>mark(x.date,'inc'));
   const cells=[];for(let i=0;i<off;i++)cells.push('<span class="cd out"></span>');
   for(let n=1;n<=days;n++){const d=calM+'-'+String(n).padStart(2,'0'),f=flags[d];
-    cells.push(`<button class="cd${d===TODAY?' today':''}${d===SEL?' sel':''}${d>TODAY?' fut':''}" data-day="${d}" aria-label="${esc(pd(d).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'}))}"><span>${n}</span><span class="dots">${f?['tasks','ideas','exp','inc'].filter(k=>f.has(k)).map(k=>`<i style="background:${DOT[k]}"></i>`).join(''):''}</span></button>`)}
-  const it=dayItems(SEL),e=sum(it.exp),inc=sum(it.inc),doneN=it.tasks.filter(t=>t.done).length;
-  const mName=first.toLocaleDateString(L,{month:'long',year:'numeric'});
-  const title=pd(SEL).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const any=it.tasks.length+it.ideas.length+it.exp.length+it.inc.length;
-  return `<div class="cal"><div class="calh"><button class="ghost" data-cal="-1" aria-label="الشهر اللي فات">→</button><b>${esc(mName)}</b><button class="ghost" data-cal="1" aria-label="الشهر الجاي">←</button></div>
+    cells.push(`<button class="cd${d===TODAY?' today':''}${d===SEL?' sel':''}" data-day="${d}" aria-label="${esc(pd(d).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'}))}"><span>${n}</span><span class="dots">${f?['tasks','ideas','exp','inc'].filter(k=>f.has(k)).map(k=>`<i style="background:${DOT[k]}"></i>`).join(''):''}</span></button>`)}
+  return `<div class="calh"><button class="ghost" data-cal="-1" aria-label="الشهر اللي فات">→</button><b>${esc(first.toLocaleDateString(L,{month:'long',year:'numeric'}))}</b><button class="ghost" data-cal="1" aria-label="الشهر الجاي">←</button></div>
   <div class="cg">${['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells.join('')}</div>
-  <div class="legend"><span><i style="background:${DOT.tasks}"></i>مهام</span><span><i style="background:${DOT.ideas}"></i>أفكار</span><span><i style="background:${DOT.exp}"></i>مصاريف</span><span><i style="background:${DOT.inc}"></i>دخل</span></div></div>
-  <div class="dayhead"><h2>${esc(title)}</h2><button class="ghost" data-step="1" aria-label="اليوم اللي قبله">→</button><input type="date" id="pickDay" value="${SEL}" aria-label="اختار يوم"><button class="ghost" data-step="-1" aria-label="اليوم اللي بعده">←</button>${SEL!==TODAY?'<button class="ghost" data-day="'+TODAY+'">النهارده</button>':''}</div>
-  ${any?`<div class="chips"><span>مهام <b>${doneN}/${it.tasks.length}</b> خلصت</span><span>أفكار <b>${it.ideas.length}</b></span><span>صرفت <b class="amt">${esc(money(e))}</b></span><span>دخل <b class="amt plus">${esc(money(inc))}</b></span></div>
-  ${it.tasks.length?`<h2>المهام<span class="n">${it.tasks.length}</span></h2><ul>${it.tasks.map(taskLi).join('')}</ul>`:''}
-  ${it.ideas.length?`<h2>الأفكار<span class="n">${it.ideas.length}</span></h2><div class="grid">${it.ideas.map(ideaCard).join('')}</div>`:''}
-  ${it.exp.length?`<h2>المصاريف<span class="n amt">${esc(money(e))}</span></h2><ul>${it.exp.map(x=>moneyRow(x,'exp')).join('')}</ul>`:''}
-  ${it.inc.length?`<h2>الدخل<span class="n amt">${esc(money(inc))}</span></h2><ul>${it.inc.map(x=>moneyRow(x,'inc')).join('')}</ul>`:''}`
-  :`<div class="empty">مفيش حاجة متسجلة ${SEL===TODAY?'النهارده':'اليوم ده'}</div>`}`;
-}
-function render(){header();$('#app').innerHTML=({ideas:vIdeas,tasks:vTasks,exp:vExp,inc:vInc,days:vDays}[view]||vTasks)()}
+  <div class="legend"><span><i style="background:${DOT.tasks}"></i>مهام</span><span><i style="background:${DOT.ideas}"></i>أفكار</span><span><i style="background:${DOT.exp}"></i>مصاريف</span><span><i style="background:${DOT.inc}"></i>دخل</span></div>
+  <div class="calfoot"><button class="ghost" data-day="${TODAY}">النهارده</button><button class="ghost" data-close="1">قفل</button></div>`}
+function openCal(){calM=SEL.slice(0,7);$('#calBody').innerHTML=calHTML();$('#calPop').hidden=false;const s=$('#calBody .cd.sel')||$('#calBody .cd');if(s)s.focus()}
+function closeCal(){$('#calPop').hidden=true}
+function setDay(d){SEL=d;calM=d.slice(0,7);month=d.slice(0,7);closeCal();if(view==='ideas')go('tasks');else render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){header();$('#app').innerHTML=({ideas:vIdeas,tasks:vTasks,exp:vExp,inc:vInc}[view]||vTasks)()}
 
 function go(v){view=v;try{localStorage.setItem(APP+'-tab',v)}catch(e){}if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.v));
-$('#dNum').onclick=$('.dt').onclick=()=>{SEL=TODAY;calM=TODAY.slice(0,7);go('days')};
+$('#dNum').onclick=$('#dCal').onclick=openCal;
+$('#dPrev').onclick=()=>setDay(addDays(SEL,-1));$('#dNext').onclick=()=>setDay(addDays(SEL,1));$('#dToday').onclick=()=>setDay(TODAY);
+$('#calPop').addEventListener('click',e=>{if(e.target===e.currentTarget)return closeCal();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.day)setDay(d.day);else if(d.close)closeCal();else if(d.cal){const [y,mo]=calM.split('-').map(Number);calM=iso(new Date(y,mo-1+ +d.cal,1)).slice(0,7);$('#calBody').innerHTML=calHTML()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#calPop').hidden)closeCal()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h)});
 
 const app=$('#app');
@@ -328,14 +332,12 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return
   else if(d.chk){const it=S.tasks.find(x=>x.id===d.chk);it.done=!it.done;it.doneAt=it.done?now():0;it.u=now();save();render()}
   else if(d.star){const it=S.ideas.find(x=>x.id===d.star);it.star=!it.star;it.u=now();save();render()}
   else if('tag' in d){ideaTag=d.tag;render()}
-  else if(d.day){SEL=d.day;calM=SEL.slice(0,7);if(view!=='days')go('days');else render()}
-  else if(d.cal){const [y,mo]=calM.split('-').map(Number);calM=iso(new Date(y,mo-1+ +d.cal,1)).slice(0,7);render()}
-  else if(d.step){SEL=addDays(SEL,-d.step);calM=SEL.slice(0,7);render()}
+  else if(d.day){const v=view;setDay(d.day);if(v==='tasks'||t.classList.contains('chip'))go('tasks')}
   else if(d.mon){const [y,mo]=month.split('-').map(Number);const n=new Date(y,mo-1+ +d.mon,1);const s=iso(n).slice(0,7);if(s<=TODAY.slice(0,7)){month=s;render()}}
   else if(d.act==='clearEx'){const keep={ideas:S.ideas,tasks:S.tasks,exp:S.exp};const old=JSON.parse(JSON.stringify({...keep,inc:S.inc}));LISTS.forEach(k=>{S[k].forEach(x=>{if(x.ex)S.del[x.id]=now()});S[k]=S[k].filter(x=>!x.ex)});save();render();toast('اتمسحت الأمثلة',()=>{S.ideas=old.ideas;S.tasks=old.tasks;S.exp=old.exp;S.inc=old.inc;const t=now();[...S.ideas,...S.tasks,...S.exp,...S.inc].forEach(x=>{if(x.ex){delete S.del[x.id];x.u=t}})})}
 });
 app.addEventListener('input',e=>{if(e.target.id==='iQ'){ideaQ=e.target.value;const p=e.target.selectionStart;render();const q=$('#iQ');q.focus();q.setSelectionRange(p,p)}});
-app.addEventListener('change',e=>{if(e.target.id==='pickDay'&&e.target.value){SEL=e.target.value;calM=SEL.slice(0,7);render();return}if(e.target.id==='xBud'){S.budget=parseFloat(e.target.value)||0;S.budgetU=now();save();render()}});
+app.addEventListener('change',e=>{if(e.target.id==='xBud'){S.budget=parseFloat(e.target.value)||0;S.budgetU=now();save();render()}});
 app.addEventListener('focusout',e=>{const el=e.target;if(!el.dataset||!el.dataset.edit)return;const it=S[el.dataset.edit].find(x=>x.id===el.dataset.id);const v=el.textContent.trim();
   if(it&&v&&v!==it.text){it.text=v;delete it.ex;it.u=now();save()}else if(it&&!v)el.textContent=it.text});
 app.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.edit&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.blur()}});
